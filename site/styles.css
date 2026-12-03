@@ -1574,3 +1574,37 @@ footer { font-size: 14px; }
  .report-section { padding: 48px 20px; gap: 32px; }
  .brochure-inner { padding: 40px 20px; gap: 28px; }
 }
+
+/* FINDING-004: installation is a task, not a promotional card. */
+.download-page .site-header { margin: 0 auto; }
+.download-hero { padding-top: 64px; padding-bottom: 64px; gap: 72px; align-items: start; }
+.download-heading h1 { font-size: clamp(32px, 3.5vw, 46px); line-height: 1.25; letter-spacing: -.04em; }
+.release-panel { padding: 0; border-radius: 0; box-shadow: none; color: var(--ink); background: transparent; }
+.release-label { color: var(--muted); font-size: 14px; }
+.release-actions { border-top: 2px solid var(--ink); }
+.platform-download { border-color: var(--line); min-height: 108px; transition: background-color 180ms ease; }
+.platform-download:hover, .platform-download:focus-visible { padding: 22px 0; color: var(--ink); background: #edf5f1; }
+.platform-download.recommended { color: var(--navy-700); }
+.platform-icon { border: 0; border-radius: 0; font-size: 14px; font-weight: 650; color: var(--muted); }
+.platform-download small { font-size: 14px; color: var(--muted); }
+.platform-download strong { font-size: 23px; font-weight: 650; }
+.release-status { font-size: 14px; color: var(--navy-700); }
+.release-note { font-size: 14px; color: var(--muted); line-height: 1.75; }
+.install-help { color: var(--ink); background: #edf3f0; }
+.install-help .section-intro.light { color: var(--ink); }
+.install-help .eyebrow, .help-list summary > span, .help-list summary::after, .help-content a { color: var(--navy-700); }
+.help-list, .help-list details { border-color: #a6bcb5; }
+.help-content, .install-help .section-description { color: var(--muted); font-size: 16px; }
+.resource-links small { font-size: 14px; }
+.download-back p { color: #e0eae7; }
+@media(max-width:1040px) {
+ .download-hero { gap: 32px; }
+}
+@media(max-width:600px) {
+ .download-hero { padding: 36px 20px 48px; gap: 28px; }
+ .download-heading .eyebrow { margin-bottom: 12px; }
+ .download-heading h1 { font-size: 32px; margin-bottom: 16px; }
+ .download-heading > p:last-child { font-size: 16px; }
+ .release-panel { padding: 0; }
+ .platform-download { grid-template-columns: 44px 1fr 24px; }
+}
