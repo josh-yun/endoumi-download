@@ -1543,3 +1543,34 @@ footer { font-size: 14px; }
 }
 
 .product-window img, .report-frame img { width: 100%; height: auto; }
+
+/* FINDING-003: varied density, less repeated promotional staging. */
+.section { padding-top: 88px; padding-bottom: 88px; }
+.overview, .operation { gap: 64px; }
+.workflow-section { background: #eaf2ee; color: var(--ink); }
+.workflow-section .section-intro.light { color: var(--ink); }
+.workflow-section .eyebrow, .workflow-list .step-number, .workflow-list .step-role { color: var(--navy-700); }
+.workflow-list { border-color: #8ba79f; }
+.workflow-list li { padding: 24px 0; border-color: var(--line); }
+.workflow-list li div > p:last-child { color: var(--muted); }
+.workflow-list h3 { font-size: 21px; }
+.roles .section-intro { margin-bottom: 40px; }
+.role-item { padding: 26px 0; }
+.role-item h3 { font-size: 21px; }
+.report-section { grid-template-columns: 1.1fr .9fr; gap: 64px; padding-top: 80px; padding-bottom: 80px; }
+.report-frame { width: 100%; margin: 0; border-radius: 2px; box-shadow: none; }
+.report-copy > p:not(.eyebrow), .brochure-inner > div > p:last-child { color: #d2e2dd; }
+.operation-diagram > div { border-radius: 0; }
+.brochure-inner { padding-top: 52px; padding-bottom: 52px; gap: 48px; }
+.brochure-actions a, .operation-diagram strong { font-size: 16px; }
+.proof-strip span, .feature-lines article > span, .role-index { font-family: "Pretendard", sans-serif; font-variant-numeric: tabular-nums; }
+@media(max-width:1040px) {
+ .report-section { grid-template-columns: 1fr; }
+ .report-frame { max-width: 780px; }
+}
+@media(max-width:600px) {
+ .section { padding: 56px 20px; }
+ .roles .section-intro { display: block; margin-bottom: 28px; }
+ .report-section { padding: 48px 20px; gap: 32px; }
+ .brochure-inner { padding: 40px 20px; gap: 28px; }
+}
