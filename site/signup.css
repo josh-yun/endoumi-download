@@ -21,3 +21,19 @@ button:disabled { opacity: .6; cursor: wait; }
 [hidden] { display: none !important; }
 @media (max-width: 600px) { .account-main { padding-top: 112px; } }
 @media (prefers-reduced-motion: reduce) { .field input { transition: none; } }
+/* FINDING-005: a quiet, readable clinical account form. */
+.account-main { max-width: 580px; padding-top: 132px; }
+.account-intro h1 { font-size: 36px; font-weight: 650; }
+.account-intro > p:last-child { font-size: 16px; }
+.field label { font-size: 16px; }
+.field input { min-height: 52px; border-color: #a8bcb6; border-radius: 4px; font-size: 17px; }
+.field input:hover { border-color: var(--navy-700); }
+.field small, .data-note { font-size: 14px; }
+.account-next { background: #f0f5f2; padding: 24px; border-top: 0; }
+.account-next ol { font-size: 15px; }
+.account-next a, .account-footer a { min-height: 44px; display: inline-flex; align-items: center; }
+@media(max-width:600px) {
+ .account-main { padding: 104px 20px 40px; }
+ .account-intro > p:last-child { margin-bottom: 28px; }
+ .account-next { margin-top: 28px; padding: 20px; }
+}
