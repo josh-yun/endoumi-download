@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Pretendard";
+  src: url("assets/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --navy-950: #06162d;
@@ -30,7 +37,7 @@ body {
   margin: 0;
   color: var(--ink);
   background: var(--paper);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-family: "Pretendard", sans-serif;
   word-break: keep-all;
   -webkit-font-smoothing: antialiased;
 }
@@ -1470,3 +1477,36 @@ footer p {
     transition: none;
   }
 }
+
+/* FINDING-001: a restrained clinical identity, with readable supporting copy. */
+:root {
+  --ink: #172e32;
+  --muted: #53696d;
+  --paper: #fafcfb;
+  --line: #d6e1df;
+  --navy-950: #112e32;
+  --navy-900: #173e42;
+  --navy-800: #1d4d50;
+  --navy-700: #226b62;
+  --blue-300: #bcdfd3;
+  --blue-100: #edf5f1;
+  --max: 1200px;
+}
+body { line-height: 1.6; }
+h1, h2, h3 { text-wrap: balance; }
+.brand { font-size: 24px; font-weight: 750; letter-spacing: -.055em; }
+.brand-mark { border-radius: 4px; }
+nav { gap: 26px; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; opacity: 1; }
+.nav-download, .button { border-radius: 4px; }
+.button { font-size: 16px; font-weight: 650; }
+.button:active { transform: translateY(0); }
+.eyebrow, .role-label, .step-role { font-size: 13px; letter-spacing: .02em; }
+.section-intro h2, .report-copy h2, .brochure-inner h2, .final-cta h2 {
+  font-size: clamp(30px, 3.2vw, 44px); line-height: 1.3; letter-spacing: -.045em; font-weight: 650;
+}
+.feature-lines p, .workflow-list li div > p:last-child, .operation-points span,
+.proof-strip p, .check-list li, .quick-start-list p { font-size: 16px; }
+footer { font-size: 14px; }
+:focus-visible { outline: 3px solid #318778; outline-offset: 4px; }
+.menu-toggle { min-width: 44px; min-height: 44px; }
