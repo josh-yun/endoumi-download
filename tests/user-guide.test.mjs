@@ -99,3 +99,14 @@ test('manual and download assets use current content versions to avoid stale cac
     }
   }
 });
+
+test('every site header exposes exactly the same three main destinations', () => {
+  for (const file of ['index.html', 'signup.html', 'connect/index.html', ...pages]) {
+    const html = readFileSync(resolve(site, file), 'utf8');
+    const header = html.match(/<header\b[^>]*>[\s\S]*?<\/header>/)?.[0];
+    const nav = header?.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert(nav, `header navigation missing in ${file}`);
+    const labels = [...nav.matchAll(/<a\b[^>]*>([^<]+)<\/a>/g)].map(match => match[1]);
+    assert.deepEqual(labels, ['다운로드', '사용 안내', '병원 접속'], `main menu in ${file}`);
+  }
+});

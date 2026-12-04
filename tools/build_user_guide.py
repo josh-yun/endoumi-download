@@ -134,12 +134,12 @@ support=header('문제 해결','연결·마이크·AI·저장·업데이트 문�
 (OUT/'support.html').write_text(support)
 print(f'Built {len(list(OUT.glob("*.html")))} guide pages from tools/guide-content.json')
 
-# The download hub uses the same CSS and scripts as the generated manual pages.
-download = SITE / 'download.html'
-html = download.read_text()
-html = re.sub(
-    r'(href|src)="(styles\.css|guide\.css|app\.js|guide\.js)(?:\?v=[a-f0-9]+)?"',
-    lambda match: f'{match[1]}="{asset(match[2])}"',
-    html,
-)
-download.write_text(html)
+# Shared site navigation must load current styles/scripts after a deployment too.
+for filename in ['index.html', 'download.html', 'signup.html', 'connect/index.html']:
+    path = SITE / filename
+    html = re.sub(
+        r'(href|src)="((?:\.\./)?)(styles\.css|guide\.css|app\.js|guide\.js)(?:\?v=[a-f0-9]+)?"',
+        lambda match: f'{match[1]}="{match[2]}{asset(match[3])}"',
+        path.read_text(),
+    )
+    path.write_text(html)

@@ -8,14 +8,16 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://amqhxnpfyqywwvnxfgqu.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'" />
   <title>병원 시스템 접속 · 엔도우미</title>
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../styles.css?v=182ca1623c29" />
   <link rel="stylesheet" href="../signup.css" />
   <script type="module" src="../connect.js"></script>
+  <script src="../app.js?v=6cc4296db89b" defer></script>
 </head>
 <body class="signup-page">
   <header class="site-header site-header-light">
     <a class="brand" href="../index.html" aria-label="엔도우미 홈"><span class="brand-mark" aria-hidden="true">E</span><span class="brand-name">엔도우미</span></a>
-    <nav aria-label="주요 메뉴"><a href="../download.html">다운로드</a></nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav"><span class="sr-only">메뉴 열기</span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    <nav id="primary-nav" aria-label="주요 메뉴"><a href="../download.html" class="nav-download">다운로드</a><a href="../guide/index.html">사용 안내</a><a href="../connect/" aria-current="page">병원 접속</a></nav>
   </header>
   <main class="account-main">
     <div class="account-intro"><p class="eyebrow dark">엔도우미</p><h1>병원 시스템 접속</h1><p>병원 네트워크에 연결한 뒤 접속하세요.<br />접속 후 기존 엔도우미 비밀번호를 입력합니다.</p></div>
