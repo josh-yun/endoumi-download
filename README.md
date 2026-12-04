@@ -25,7 +25,20 @@
 - 호평 전용 주소: https://josh-yun.github.io/endoumi-download/connect/?hospital=hopyeong
 - 일반 접속: https://josh-yun.github.io/endoumi-download/connect/
 - 주소 안내 페이지에는 로그인이 없습니다. 공개 RPC로 최신 내부 주소를 조회한 뒤 기존 `/web/`으로 이동하며, 엔도우미의 기존 비밀번호 인증은 그대로 사용합니다.
-- 초기 호평 주소는 `http://192.168.0.44:8080/web/`입니다. 서버 프로그램의 자동 갱신 연동 전까지 이 주소를 사용합니다.
+- Windows 0.1.23 서버는 기존 병원 계정으로 로그인한 뒤 시작·IP 변경·5분 간격으로 최신 LAN 주소를 자동 등록합니다. 조회가 지연되면 메인 프로그램에서 현재 웹 주소를 복사해 사용합니다.
 - 주소 조회에는 인터넷이, 병원 서버 접속에는 같은 내부망 연결이 필요합니다. 브라우저의 내부 서버 연결 실패는 이 페이지가 미리 확인하지 않습니다.
 - 연동 계약: [서버 주소 등록 API](docs/hospital-connect.md)
 - 검증: `node --test tests/*.test.mjs`, 실제 Supabase 조회·익명 변경 거부 포함 시 `LIVE_DIRECTORY_TEST=1 node --test tests/connect.test.mjs`.
+
+## 역할별 사용 안내
+
+- 다운로드 페이지의 `#user-guide`에서 접수자·검사자·검토자 안내로 바로 이동합니다. 역할별 시작·완료 기준, 웹과 설치형의 차이, 연결·녹음·저장 문제 해결을 안내합니다.
+- `site/assets/guide/`의 9개 PNG는 엔도우미 클라이언트의 실제 위젯을 가상 환자 데이터와 모의 장치로 실행한 캡처입니다. 접수·검토는 웹 업무 화면, 검사는 설치형 업무 화면이며 실제 병원·환자 데이터는 사용하지 않았습니다. 수기 결과지 예시에는 아직 작성하지 않은 항목이 표시됩니다.
+- 화면이나 버튼 이름이 바뀌면 관련 설명과 캡처를 함께 갱신합니다. 안내 스타일은 `site/guide.css`에 있으며, 이미지 원본은 새 탭으로 확대할 수 있습니다.
+
+## Windows 업데이트 안내와 PDF
+
+- 상세 절차: 다운로드 페이지 `#update-guide`. 업무 저장 → 서버 백업 확인 → 덮어 설치 → 검사자 입력 보조 프로그램 승인 → 버전/서버/환자 확인 → 웹 새로고침 → 시험 기록 확인 순서입니다.
+- 최신 기능: `#latest-features`, 문진 생략/접수자·검토자 문진 수정/풋스위치 자동 승인 및 직접 검토를 설명합니다. Windows 0.1.23 기준이며 Mac 설치본은 변경하지 않습니다.
+- PDF: `site/downloads/Endoumi-Brochure-KO-A4.pdf`, `Endoumi-Brochure-EN-A4.pdf`, `Endoumi-Windows-Update-Guide-KO.pdf`. 생성: `python3 tools/generate_guides.py`. NanumGothic Regular/Bold 글꼴 경로는 `ENDOUMI_GUIDE_FONT_DIR`로 지정할 수 있습니다. Python ReportLab이 필요합니다.
+- PDF를 수정한 뒤에는 PNG로 렌더링해 모든 페이지의 글자/잘림/페이지 수를 확인하고 링크를 검증합니다. 소개서 각 1쪽, 업데이트 안내 2쪽입니다.

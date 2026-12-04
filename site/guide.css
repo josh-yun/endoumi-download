@@ -1,0 +1,347 @@
+/* Role guides share the download page's typography and color system. */
+.guide-entry {
+  display: inline-flex;
+  gap: 16px;
+  align-items: center;
+  margin-top: 18px;
+  padding: 12px 0;
+  color: var(--navy-700);
+  font-size: 15px;
+  font-weight: 750;
+  border-bottom: 1px solid var(--navy-700);
+}
+.user-guide {
+  padding-top: 0;
+}
+.guide-lead {
+  max-width: 720px;
+  margin: 26px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.9;
+}
+.guide-role-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 46px 0;
+}
+.guide-role-links a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 24px 0;
+  border-top: 2px solid var(--navy-900);
+  border-bottom: 1px solid var(--line);
+  transition:
+    color 180ms ease,
+    border-color 180ms ease;
+}
+.guide-role-links a:hover {
+  color: var(--navy-700);
+  border-bottom-color: var(--navy-700);
+}
+.guide-role-links a > span:first-child {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 14px;
+}
+.guide-role-links strong {
+  font-size: 19px;
+  line-height: 1.5;
+  letter-spacing: -0.03em;
+}
+.guide-before {
+  padding: 30px 32px;
+  background: var(--blue-100);
+}
+.guide-before h3 {
+  margin-bottom: 16px;
+  font-size: 21px;
+}
+.guide-before ol {
+  margin: 0;
+  padding-left: 24px;
+}
+.guide-before li {
+  margin: 12px 0;
+  padding-left: 5px;
+  line-height: 1.85;
+}
+.guide-before > p {
+  margin: 22px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+.guide-handoff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin: 28px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.guide-handoff strong {
+  color: var(--ink);
+}
+.role-guide {
+  padding-top: 100px;
+}
+.role-guide-heading {
+  margin-bottom: 38px;
+}
+.role-guide-heading h3 {
+  margin: 0 0 22px;
+  font-size: clamp(28px, 3.4vw, 44px);
+  line-height: 1.3;
+  letter-spacing: -0.05em;
+}
+.role-guide-heading > p:last-child {
+  max-width: 780px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.guide-figure {
+  min-width: 0;
+  margin: 0;
+}
+.guide-figure > a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #c5cfd3;
+  border-radius: 6px;
+  background: #dce2e5;
+}
+.guide-figure img {
+  width: 100%;
+  height: auto;
+  transition: opacity 180ms ease;
+}
+.guide-figure > a:hover img {
+  opacity: 0.9;
+}
+.guide-figure figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.guide-figure figcaption a {
+  color: var(--navy-700);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.role-guide > .guide-figure {
+  max-width: 900px;
+  margin-bottom: 44px;
+}
+.guide-step {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 44px;
+  align-items: start;
+  padding: 40px 0;
+  border-top: 1px solid var(--line);
+}
+.guide-step-number {
+  margin-bottom: 12px;
+  color: var(--navy-700);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.guide-step h4 {
+  margin: 0 0 18px;
+  font-size: 24px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+}
+.guide-step-copy > p:not(.guide-step-number) {
+  margin: 0 0 16px;
+  color: #43536a;
+  font-size: 16px;
+  line-height: 1.95;
+}
+.guide-step-copy strong {
+  color: var(--ink);
+  font-weight: 750;
+}
+.guide-check {
+  padding: 24px 28px;
+  border-left: 3px solid var(--navy-700);
+  background: #eaf0f7;
+}
+.guide-check > strong {
+  font-size: 17px;
+}
+.guide-check p {
+  margin: 10px 0 0;
+  color: #43536a;
+  line-height: 1.9;
+}
+.guide-faq {
+  padding-top: 90px;
+}
+.guide-faq h3 {
+  margin-bottom: 28px;
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+}
+.guide-faq details {
+  border-bottom: 1px solid var(--line);
+}
+.guide-faq details:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.guide-faq summary {
+  padding: 22px 0;
+  cursor: pointer;
+  font-weight: 750;
+  line-height: 1.6;
+}
+.guide-faq details p {
+  max-width: 850px;
+  margin: 0;
+  padding: 0 0 24px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.guide-signout {
+  margin-top: 28px;
+  line-height: 1.9;
+  color: var(--muted);
+}
+.guide-signout strong {
+  color: var(--ink);
+}
+.guide-top {
+  display: inline-block;
+  padding: 12px 0;
+  color: var(--navy-700);
+  font-weight: 750;
+}
+@media (max-width: 1040px) {
+  .guide-step {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .guide-step-copy {
+    max-width: 760px;
+  }
+}
+@media (max-width: 600px) {
+  .user-guide {
+    padding-top: 0;
+  }
+  .guide-role-links {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin: 28px 0;
+  }
+  .guide-role-links a {
+    padding: 20px 0;
+    gap: 6px;
+    border-top: 0;
+  }
+  .guide-role-links a:first-child {
+    border-top: 2px solid var(--navy-900);
+  }
+  .guide-role-links strong {
+    font-size: 18px;
+  }
+  .guide-before {
+    padding: 24px 20px;
+  }
+  .guide-handoff {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .guide-handoff > span[aria-hidden] {
+    display: none;
+  }
+  .role-guide {
+    padding-top: 70px;
+  }
+  .guide-step {
+    padding: 30px 0;
+  }
+  .guide-step h4 {
+    font-size: 22px;
+  }
+  .guide-check {
+    padding: 22px 20px;
+  }
+  .guide-faq {
+    padding-top: 65px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-role-links a,
+  .guide-figure img {
+    transition: none;
+  }
+}
+@media print {
+  .site-header,
+  .download-hero,
+  .quick-start,
+  .install-help,
+  .download-resources,
+  .download-back,
+  footer,
+  .guide-role-links,
+  .guide-top {
+    display: none;
+  }
+  .user-guide {
+    padding: 0;
+  }
+  .user-guide h2 {
+    font-size: 30px;
+  }
+  .role-guide {
+    padding-top: 32px;
+  }
+  .role-guide-heading h3 {
+    font-size: 26px;
+  }
+  .guide-step {
+    gap: 20px;
+    break-inside: avoid;
+  }
+  .guide-faq details > p {
+    display: block;
+  }
+  .guide-figure figcaption a {
+    display: none;
+  }
+}
+
+/* Current release and existing-user update steps. */
+.guide-entry-links { display:flex; flex-wrap:wrap; gap:8px 24px; }
+.latest-features { padding-top:0; }
+.latest-features h2 { font-size:clamp(28px,3.4vw,44px); letter-spacing:-.04em; }
+.feature-notes { padding-left:24px; margin:26px 0 0; max-width:1000px; }
+.feature-notes li { padding-left:6px; margin:16px 0; line-height:1.9; color:#43536a; }
+.feature-notes strong { color:var(--ink); }
+.update-guide .guide-before { margin-top:36px; }
+.guide-before ul { margin:0; padding-left:24px; }
+.update-steps { padding:0; margin:40px 0; list-style:none; counter-reset:update; }
+.update-steps > li { position:relative; counter-increment:update; border-top:1px solid var(--line); padding:30px 0 30px 64px; }
+.update-steps > li::before { content:counter(update,decimal-leading-zero); position:absolute; left:0; top:30px; color:var(--navy-700); font-size:22px; font-weight:750; }
+.update-steps h3 { margin:0 0 14px; font-size:23px; line-height:1.5; letter-spacing:-.035em; }
+.update-steps p { max-width:950px; color:#43536a; line-height:1.95; margin:12px 0 0; }
+.update-steps strong { color:var(--ink); }
+.update-steps a,.update-faq a { text-decoration:underline; text-underline-offset:4px; }
+.update-steps code { overflow-wrap:anywhere; font-size:.94em; }
+.update-faq { padding-top:48px; }
+@media(max-width:600px) { .update-steps > li { padding-left:44px; } .update-steps h3 { font-size:20px; } .guide-entry-links { gap:0 18px; } }
+@media print { .latest-features { display:none; } .update-guide { break-after:page; } .update-steps > li { break-inside:avoid; } }
