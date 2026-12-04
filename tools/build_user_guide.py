@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Build real, linkable guide pages. Run after editing guide-content.json (stdlib only)."""
 import json
+import hashlib
+import re
 from html import escape
 from pathlib import Path
 
@@ -12,6 +14,12 @@ OUT.mkdir(exist_ok=True)
 ROLES = DATA['roles']
 
 
+def asset(name):
+    # A new URL when bytes change prevents old GitHub Pages/browser cache reuse.
+    version = hashlib.sha256((SITE / name).read_bytes()).hexdigest()[:12]
+    return f'{name}?v={version}'
+
+
 def task_url(role, task):
     return f"{role['id']}-{task['id']}.html"
 
@@ -21,8 +29,8 @@ def header(title, description):
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{escape(description, quote=True)}"><meta name="theme-color" content="#fafcfb">
 <title>{escape(title)} · 엔도우미 사용 안내</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../styles.css"><link rel="stylesheet" href="../guide.css">
-<script src="../app.js" defer></script><script src="../guide.js" defer></script></head>
+<link rel="stylesheet" href="../{asset('styles.css')}"><link rel="stylesheet" href="../{asset('guide.css')}">
+<script src="../{asset('app.js')}" defer></script><script src="../{asset('guide.js')}" defer></script></head>
 <body class="manual-page"><a class="manual-skip" href="#main-content">본문으로 바로가기</a>
 <header class="manual-header"><a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true">E</span><span>엔도우미</span></a>
 <nav class="manual-header-links" aria-label="사이트 메뉴"><a href="../download.html">다운로드</a><a href="index.html" aria-current="true">사용 안내</a><a href="../connect/">병원 접속</a></nav></header>'''
@@ -125,3 +133,13 @@ faq=DATA['faq'].replace('<a class="guide-top" href="#user-guide"','<a class="gui
 support=header('문제 해결','연결·마이크·AI·저장·업데이트 문제 해결 안내')+'<main id="main-content" class="manual-container manual-reference">'+breadcrumb(title='문제 해결')+'<div class="manual-page-title"><p class="eyebrow dark">도움이 필요할 때</p><h1>막힌 상황부터 확인하세요.</h1><p>상황을 선택해 확인할 항목을 펼쳐 보세요.</p></div>'+faq+DATA['update_faq'].replace('href="connect/"','href="../connect/"')+'</main>'+footer()
 (OUT/'support.html').write_text(support)
 print(f'Built {len(list(OUT.glob("*.html")))} guide pages from tools/guide-content.json')
+
+# The download hub uses the same CSS and scripts as the generated manual pages.
+download = SITE / 'download.html'
+html = download.read_text()
+html = re.sub(
+    r'(href|src)="(styles\.css|guide\.css|app\.js|guide\.js)(?:\?v=[a-f0-9]+)?"',
+    lambda match: f'{match[1]}="{asset(match[2])}"',
+    html,
+)
+download.write_text(html)

@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
@@ -84,4 +85,17 @@ test("current role guides include intake skip/edit, Windows pedal approval, and 
     readFileSync(resolve(site, "guide/reviewer-open.html"), "utf8"),
     /직접 입력·검토/,
   );
+});
+
+test('manual and download assets use current content versions to avoid stale cached styles', () => {
+  for (const file of pages) {
+    const html = readFileSync(resolve(site, file), 'utf8');
+    const assets = [...html.matchAll(/(?:href|src)="((?:\.\.\/)?(?:styles\.css|guide\.css|app\.js|guide\.js))([^"]*)"/g)];
+    assert.equal(assets.length, 4, `four shared assets in ${file}`);
+    for (const [, assetPath, query] of assets) {
+      const bytes = readFileSync(resolve(dirname(resolve(site, file)), assetPath));
+      const version = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+      assert.equal(query, `?v=${version}`, `stale asset URL in ${file}: ${assetPath}`);
+    }
+  }
 });
