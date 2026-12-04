@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="병원코드로 엔도우미 병원 시스템에 접속하세요." />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src https://amqhxnpfyqywwvnxfgqu.supabase.co; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <title>병원 시스템 접속 · 엔도우미</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../signup.css" />
+  <script type="module" src="../connect.js"></script>
+</head>
+<body class="signup-page">
+  <header class="site-header site-header-light">
+    <a class="brand" href="../index.html" aria-label="엔도우미 홈"><span class="brand-mark" aria-hidden="true">E</span><span class="brand-name">엔도우미</span></a>
+    <nav aria-label="주요 메뉴"><a href="../download.html">다운로드</a></nav>
+  </header>
+  <main class="account-main">
+    <div class="account-intro"><p class="eyebrow dark">엔도우미</p><h1>병원 시스템 접속</h1><p>병원 네트워크에 연결한 뒤 접속하세요.<br />접속 후 기존 엔도우미 비밀번호를 입력합니다.</p></div>
+    <section class="account-body" aria-label="병원 서버 찾기">
+      <form id="connect-form">
+        <div class="field"><label for="hospital-code">병원코드</label><input id="hospital-code" name="hospital" type="text" required maxlength="48" pattern="[A-Za-z0-9][A-Za-z0-9-]{0,47}" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="예: hopyeong" /></div>
+        <button id="connect-submit" class="button button-navy" type="submit">병원 시스템 접속</button>
+      </form>
+      <p id="connect-status" class="account-status" role="status" aria-live="polite">병원코드를 입력하면 현재 서버 주소를 찾아 이동합니다.</p>
+      <a id="open-server" class="button button-navy" rel="noreferrer" hidden>병원 시스템 열기</a>
+      <div class="account-next"><h2>연결되지 않나요?</h2><p>병원과 같은 네트워크인지, 서버 PC와 엔도우미 서버 프로그램이 켜져 있는지 확인하세요. IP가 바뀌었다면 이 페이지에서 다시 접속하세요.</p></div>
+      <noscript><p>접속하려면 브라우저에서 JavaScript를 사용하도록 설정해 주세요.</p></noscript>
+    </section>
+  </main>
+  <footer class="account-footer"><a href="../index.html">엔도우미 홈</a><span>내시경 업무 도우미</span></footer>
+</body>
+</html>

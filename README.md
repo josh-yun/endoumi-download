@@ -19,3 +19,13 @@
 - Supabase 설정: 신규 가입 허용, 이메일 확인 끄기, Site URL 및 Redirect URL을 위 가입 페이지로 설정.
 - 일반 사용자에게 확인 메일을 발송하려면 Supabase Authentication → Emails → SMTP Settings에 사용자 지정 SMTP를 연결해야 합니다. 기본 발송은 조직 구성원 이메일과 제한된 발송량만 지원합니다.
 - 연동 검증: `node --test tests/signup.test.mjs`. 실제 가입 완료는 사용자 직접 가입 후 별도 확인합니다. SMTP 연결은 이메일 확인을 다시 활성화할 때 필요합니다.
+
+## 병원 시스템 접속
+
+- 호평 전용 주소: https://josh-yun.github.io/endoumi-download/connect/?hospital=hopyeong
+- 일반 접속: https://josh-yun.github.io/endoumi-download/connect/
+- 주소 안내 페이지에는 로그인이 없습니다. 공개 RPC로 최신 내부 주소를 조회한 뒤 기존 `/web/`으로 이동하며, 엔도우미의 기존 비밀번호 인증은 그대로 사용합니다.
+- 초기 호평 주소는 `http://192.168.0.44:8080/web/`입니다. 서버 프로그램의 자동 갱신 연동 전까지 이 주소를 사용합니다.
+- 주소 조회에는 인터넷이, 병원 서버 접속에는 같은 내부망 연결이 필요합니다. 브라우저의 내부 서버 연결 실패는 이 페이지가 미리 확인하지 않습니다.
+- 연동 계약: [서버 주소 등록 API](docs/hospital-connect.md)
+- 검증: `node --test tests/*.test.mjs`, 실제 Supabase 조회·익명 변경 거부 포함 시 `LIVE_DIRECTORY_TEST=1 node --test tests/connect.test.mjs`.
