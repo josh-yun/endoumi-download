@@ -1,46 +1,47 @@
 <!doctype html>
+
 <html lang="ko">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta
-      name="description"
       content="엔도우미 Windows 업데이트 방법, 최신 문진 기능, 역할별 화면 안내와 PDF 설명 자료를 확인하세요."
+      name="description"
     />
-    <meta name="theme-color" content="#ffffff" />
+    <meta content="#ffffff" name="theme-color" />
     <title>다운로드 · 엔도우미</title>
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="guide.css" />
-    <script src="app.js" defer></script>
+    <link href="favicon.svg" rel="icon" type="image/svg+xml" />
+    <link href="styles.css" rel="stylesheet" />
+    <link href="guide.css" rel="stylesheet" />
+    <script defer="" src="app.js"></script>
+    <script defer="" src="guide.js"></script>
   </head>
   <body class="download-page">
-    <header class="site-header site-header-light" aria-label="주요 메뉴">
-      <a class="brand" href="index.html" aria-label="엔도우미 홈"
-        ><span class="brand-mark" aria-hidden="true">E</span
+    <header aria-label="주요 메뉴" class="site-header site-header-light">
+      <a aria-label="엔도우미 홈" class="brand" href="index.html"
+        ><span aria-hidden="true" class="brand-mark">E</span
         ><span class="brand-name">엔도우미</span></a
       >
       <button
+        aria-controls="primary-nav"
+        aria-expanded="false"
         class="menu-toggle"
         type="button"
-        aria-expanded="false"
-        aria-controls="primary-nav"
       >
         <span class="sr-only">메뉴 열기</span><span aria-hidden="true"></span
         ><span aria-hidden="true"></span>
       </button>
-      <nav id="primary-nav" aria-label="주요 메뉴">
+      <nav aria-label="주요 메뉴" id="primary-nav">
         <a href="index.html#overview">제품 소개</a
         ><a href="index.html#workflow">업무 흐름</a
         ><a href="index.html#roles">역할별 기능</a
         ><a href="index.html#operation">운영 방식</a
-        ><a class="nav-download active" href="download.html" aria-current="page"
+        ><a aria-current="page" class="nav-download active" href="download.html"
           >다운로드</a
         >
         <a href="connect/">병원 접속</a><a href="signup.html">회원가입</a>
       </nav>
     </header>
-
     <main>
       <section class="download-hero">
         <div class="download-heading reveal">
@@ -50,30 +51,35 @@
             Windows · macOS용 테스트 버전. 웹 접수·검토가 함께 포함되어
             있습니다.
           </p>
-          <div class="guide-entry-links"><a class="guide-entry" href="#update-guide">기존 사용자 업데이트 방법 ↓</a><a class="guide-entry" href="#user-guide">역할별 사용법 ↓</a><a class="guide-entry" href="#resources">설명 자료 PDF ↓</a></div>
+          <div class="guide-entry-links">
+            <a class="guide-entry" href="guide/update.html"
+              >기존 사용자 업데이트 방법 →</a
+            ><a class="guide-entry" href="#user-guide">역할별 할 일 보기 ↓</a
+            ><a class="guide-entry" href="#resources">설명 자료 PDF ↓</a>
+          </div>
         </div>
         <div class="release-panel reveal">
           <p class="release-label">최신 설치 파일</p>
           <div class="release-actions">
             <a
               class="platform-download"
-              id="windows-download"
               href="https://github.com/josh-yun/endoumi-download/releases"
+              id="windows-download"
             >
-              <span class="platform-icon" aria-hidden="true">Win</span
+              <span aria-hidden="true" class="platform-icon">Win</span
               ><span
                 ><strong>Windows용</strong
                 ><small>Windows 10 · 11 / 64비트</small></span
-              ><span class="download-arrow" aria-hidden="true">↓</span>
+              ><span aria-hidden="true" class="download-arrow">↓</span>
             </a>
             <a
               class="platform-download"
-              id="macos-download"
               href="https://github.com/josh-yun/endoumi-download/releases"
+              id="macos-download"
             >
-              <span class="platform-icon" aria-hidden="true">Mac</span
+              <span aria-hidden="true" class="platform-icon">Mac</span
               ><span><strong>macOS용</strong><small>macOS 데스크톱</small></span
-              ><span class="download-arrow" aria-hidden="true">↓</span>
+              ><span aria-hidden="true" class="download-arrow">↓</span>
             </a>
           </div>
           <p class="release-status" id="release-status" role="status">
@@ -90,749 +96,115 @@
           </p>
         </div>
       </section>
-
-      <section id="latest-features" class="latest-features section" aria-labelledby="latest-title">
-        <p class="eyebrow dark">Windows 0.1.23 · 2026.12.04 안내</p>
-        <h2 id="latest-title">이번 버전에서 달라진 점</h2>
-        <ul class="feature-notes">
-          <li><strong>사전 문진 생략:</strong> 검사 선택 단계에서 문진 건너뛰기로 대기 환자를 등록합니다. 확인하지 않은 임상 항목은 미확인으로 남깁니다.</li>
-          <li><strong>문진만 나중에 수정:</strong> 접수자와 검토자가 환자 열기 → 사전 문진 수정 → 저장으로 변경합니다. 검사 상태·소견의 수정 권한을 접수자에게 추가하지 않으며 확정 결과지는 그대로 보존합니다.</li>
-          <li><strong>풋스위치 자동 승인 안내:</strong> 검사자 역할의 Windows 앱이 열리면 입력 보조 프로그램의 관리자 권한을 자동 요청합니다. 승인 전에는 진입할 수 없으며 취소하면 재승인 안내가 유지됩니다.</li>
-          <li><strong>녹음·AI 결과가 없어도 검토 진행:</strong> 녹음이 실제로 없는 종료 검사는 정상 기본 초안으로 검토할 수 있고, 분석 오류나 대기 중에는 직접 입력·검토로 작성합니다. 실패한 녹음을 정상 분석으로 처리하지 않습니다.</li>
-          <li><strong>기존 운영 기능 유지:</strong> Windows 로그인 자동 실행과 이메일 기반 병원 코드·최신 서버 주소 자동 등록을 포함합니다. 인터넷 장애가 로컬 서버 실행을 막지 않습니다.</li>
-        </ul>
-      </section>
-      <section class="quick-start section">
-        <div class="section-intro reveal">
-          <p class="eyebrow dark">처음 시작하기</p>
-          <h2>설치부터 병원 연결까지<br />세 단계면 충분합니다.</h2>
-        </div>
-        <ol class="quick-start-list">
-          <li class="reveal">
-            <span>01</span>
-            <div>
-              <h3>설치 파일 실행</h3>
-              <p>사용 중인 운영체제에 맞는 파일을 내려받아 설치합니다.</p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span>02</span>
-            <div>
-              <h3>첫 컴퓨터 설정</h3>
-              <p>
-                병원에서 메인으로 사용할 컴퓨터를 정하고 서버 시작을 선택합니다.
-              </p>
-            </div>
-          </li>
-          <li class="reveal">
-            <span>03</span>
-            <div>
-              <h3>다른 컴퓨터 연결</h3>
-              <p>
-                메인 프로그램의 ‘서버 상태 → 메인 PC IP · 웹 접속’에서 웹 주소를
-                복사합니다. 같은 네트워크의 다른 PC 브라우저에서 주소를 열고,
-                연결 코드와 담당자 이름을 입력한 뒤 접수자 또는 검토자를
-                선택하세요. 기존 설치형 프로그램으로도 연결할 수 있습니다.
-              </p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section id="update-guide" class="user-guide update-guide section" aria-labelledby="update-title">
-        <div class="section-intro">
-          <p class="eyebrow dark">기존 사용자 · Windows 업데이트</p>
-          <h2 id="update-title">서버 PC부터 업데이트하고,<br />웹 화면은 새로고침해 주세요.</h2>
-          <p class="guide-lead">Windows 0.1.23 기준 안내입니다. 이번 업데이트는 Windows용이며 macOS 설치 파일은 기존 버전으로 유지됩니다. 아래 순서대로 진행하면 병원의 기존 설정을 사용하면서 새 기능을 적용할 수 있습니다.</p>
-        </div>
-        <aside class="guide-before">
-          <h3>어느 컴퓨터를 업데이트하나요?</h3>
-          <ul>
-            <li><strong>병원 메인·서버 PC:</strong> 먼저 Windows 설치 파일로 업데이트합니다. 웹 접수·검토 화면과 서버 기능도 함께 바뀝니다.</li>
-            <li><strong>설치형 검사 PC:</strong> 서버 PC 업데이트 후 같은 버전으로 설치합니다. 메인 PC에서 검사를 함께 한다면 한 번만 설치하면 됩니다.</li>
-            <li><strong>브라우저만 쓰는 접수·검토 PC:</strong> 설치 파일 없이 웹 화면을 새로고침하고 다시 접속합니다.</li>
-          </ul>
-        </aside>
-        <ol class="update-steps">
-          <li><h3>진행 중인 업무를 저장하고 업데이트 시간을 맞춥니다.</h3><p>녹음을 중지하고 진행 중인 검사를 종료합니다. 결과지와 문진의 미저장 입력을 저장한 뒤, 다른 PC에서도 잠시 업무를 멈춥니다. 서버 업데이트 중에는 접수·검토 웹 연결이 끊길 수 있습니다.</p></li>
-          <li><h3>서버 PC에서 백업을 만들고 확인합니다.</h3><p>엔도우미의 <strong>환경 설정 → 서버 데이터 백업 → 백업 만들기</strong>를 선택합니다. 완료 안내와 백업 저장 경로를 확인·기록하고 <strong>최근 백업 확인</strong>으로 무결성 확인 결과를 확인합니다. 서버가 실행 중이어야 이 버튼을 사용할 수 있습니다. 백업 확인이 되지 않으면 전산 담당자와 먼저 점검해 주세요.</p></li>
-          <li><h3>이 페이지에서 Windows 설치 파일을 받습니다.</h3><p><a href="#windows-download">위의 Windows용 다운로드</a>를 누릅니다. 현재 안내 대상 파일은 <code>Endoumi-0.1.23-Windows-x64.exe</code>입니다. 앱의 <strong>환경 설정 → 프로그램 업데이트 → 업데이트 확인 → 다운로드</strong>에서도 다운로드 페이지를 열 수 있습니다. 다운로드만으로 설치가 완료되지는 않습니다.</p></li>
-          <li><h3>기존 앱을 닫고 같은 위치에 덮어 설치합니다.</h3><p>엔도우미 창을 종료한 뒤 받은 설치 파일을 실행합니다. Windows가 설치 권한을 물으면 설치 파일을 확인하고 승인합니다. 기존 설치 위치를 그대로 사용해 설치를 완료하세요. 기존 프로그램을 먼저 제거하거나 병원 데이터 폴더를 삭제할 필요는 없습니다. 설치 프로그램이 기존 엔도우미와 백그라운드 서버를 정리합니다.</p><p>파일 사용 중·접근 거부가 나오면 설치를 반복 강행하지 말고, 열린 엔도우미 창과 보안프로그램의 잠금·차단 여부를 확인합니다. 병원 보안 정책으로 차단된다면 전산 담당자에게 설치 허용을 요청하세요. 보안프로그램 전체를 끄지 않습니다. 재부팅 안내가 나오면 저장한 업무를 확인한 뒤 재부팅합니다.</p></li>
-          <li><h3>검사자 PC에서 풋스위치 권한을 승인합니다.</h3><p>엔도우미를 평소처럼 <strong>일반 권한</strong>으로 실행합니다. 설치할 때의 승인과 별도로, 검사자 역할이 포함된 Windows 앱 화면이 열리면 풋스위치 권한을 자동 요청합니다. <strong>Endoumi Foot Switch Connection</strong> 입력 보조 프로그램인지 확인하고 Windows 권한 창에서 <strong>예</strong>를 선택합니다. 앱 전체를 항상 관리자로 실행할 필요는 없습니다.</p><p>승인 전에는 검사자 업무 화면을 사용할 수 없습니다. Windows 권한 창을 취소했다면 앱의 <strong>승인하고 연결</strong>로 다시 승인합니다. 연결이 유지되는 동안에는 다시 묻지 않습니다. 접수·검토 전용 PC에는 이 요청이 뜨지 않습니다. 관리자 계정이나 암호가 필요하면 전산 담당자에게 승인을 요청하세요.</p></li>
-          <li><h3>엔도우미를 열어 버전과 기존 병원 데이터를 확인합니다.</h3><p><strong>환경 설정 → 프로그램 업데이트</strong>의 현재 버전이 <strong>0.1.23</strong>인지 확인하고, 기존 병원 설정과 환자 목록을 확인합니다. 서버 상태가 실행 중인지 확인하고, 멈춰 있으면 <strong>서버 시작</strong>을 선택합니다. 병원 계정 로그인이 풀렸다면 기존 계정으로 로그인합니다. 새 병원으로 다시 설정하지 않습니다.</p></li>
-          <li><h3>접수·검토 웹을 새로고침하고 다시 연결합니다.</h3><p>서버 PC 업데이트가 끝난 뒤 브라우저에서 <strong>Ctrl + F5</strong>로 새로고침합니다. 담당자 이름과 메인 PC에 표시된 <strong>4자리 연결 코드</strong>를 입력하고 접수자 또는 검토자로 다시 접속합니다. 새 화면이 보이지 않으면 탭을 닫고 메인 PC의 <strong>서버 상태 → 메인 PC IP · 웹 접속 → 웹 주소 복사</strong>에서 주소를 다시 받아 여세요.</p></li>
-          <li><h3>시험 기록으로 새 기능과 입력을 확인합니다.</h3><p>기존 환자 목록과 웹 접속을 확인하고, 시험용 기록에서 <strong>문진 건너뛰기</strong>와 <strong>사전 문진 수정</strong>을 확인합니다. 검사자 PC는 시험용 검사에서 녹음 시작·중지를 확인한 뒤, iView 등 실제로 함께 쓰는 프로그램을 앞으로 선택한 상태에서도 풋스위치 입력을 확인해 주세요. 문진 같은 입력 창을 열어 둔 동안에는 지정 키로 녹음을 조작하지 않으며 창을 닫으면 다시 동작합니다.</p></li>
-        </ol>
-        <aside class="guide-check">
-          <strong>업데이트 완료 기준</strong>
-          <p>현재 버전 0.1.23 확인 · 서버 실행 및 기존 환자 목록 확인 · 접수·검토 웹 재접속 · 검사자 PC의 풋스위치 승인 및 실제 사용 프로그램과의 입력 확인을 마치면 업무를 재개합니다. Windows 로그인 자동 실행은 <strong>환경 설정 → Windows 로그인 시 자동 실행</strong>에서 확인할 수 있습니다.</p>
-        </aside>
-        <div class="guide-faq update-faq">
-          <h3>업데이트 후 문제가 있다면</h3>
-          <details><summary>새 문진 버튼이 없거나 저장할 때 오류가 납니다.</summary><p>서버 PC와 설치형 PC가 0.1.23인지 확인한 다음 웹을 Ctrl + F5로 새로고침합니다. 접수자 또는 검토자 역할로 접속했는지도 확인하세요. 다른 사람이 먼저 문진을 바꿨다는 안내라면 입력 내용을 확인한 뒤 창을 닫고 다시 열어 최신 문진을 확인합니다. 오류가 계속되면 저장에 성공한 것으로 간주하지 말고 오류 리포트를 보내 주세요.</p></details>
-          <details><summary>병원 코드와 4자리 연결 코드는 같은 건가요?</summary><p>다릅니다. <a href="connect/">병원 접속 페이지</a>의 병원 코드는 병원 로그인 이메일에서 @ 앞부분입니다. 병원 웹 화면에 접속할 때 쓰는 연결 코드는 메인 PC에 표시된 4자리 숫자입니다. 서버의 병원 계정 로그인에는 기존 이메일과 비밀번호를 사용합니다. 연결 코드를 바꾸려면 메인 프로그램에서 변경하고 직원에게 새 코드를 알려 주세요.</p></details>
-          <details><summary>업데이트 후 웹 주소가 열리지 않습니다.</summary><p>서버 실행 여부와 같은 병원 네트워크 연결을 먼저 확인합니다. 내부 IP가 바뀌었다면 메인 PC의 현재 웹 주소를 다시 복사해 접속하세요. 로그인된 서버는 최신 주소를 자동 등록하지만 인터넷 장애 때에는 등록 갱신이 지연될 수 있습니다. 주소 안내 페이지 조회에는 인터넷이 필요하며, 병원 내부 주소로 직접 접속하는 방식도 사용할 수 있습니다.</p></details>
-          <details><summary>설치가 막히거나 입력 문제가 계속됩니다.</summary><p>앱의 <strong>환경 설정 → 오류 리포트 보내기</strong>를 사용하고 표시된 <strong>접수번호</strong>를 기록합니다. 발생 시각, 업데이트 전후 버전, 함께 실행한 프로그램 이름, 권한 승인 여부를 함께 전달해 주세요. 설치 자체가 보안 정책에 막혔다면 전산 담당자에게 설치 파일명과 오류 화면을 전달합니다. 이전 버전 적용이나 복구는 백업과 오류 원인을 확인한 후 담당자와 진행하며, 데이터 폴더를 임의로 삭제하지 않습니다.</p></details>
-        </div>
-        <p class="guide-signout"><a href="downloads/Endoumi-Windows-Update-Guide-KO.pdf?v=0.1.23" download><strong>Windows 업데이트 안내서 PDF 내려받기 ↓</strong></a></p>
-      </section>
-
       <section
-        id="user-guide"
-        class="user-guide section"
         aria-labelledby="guide-title"
+        class="download-guide-hub section"
+        id="user-guide"
       >
-        <div class="section-intro">
-          <p class="eyebrow dark">역할별 사용 안내</p>
-          <h2 id="guide-title">
-            내가 맡은 업무부터<br />차근차근 따라 해 보세요.
-          </h2>
-          <p class="guide-lead">
-            접수자는 환자를 등록하고, 검사자는 검사를 진행하며, 검토자는
-            결과지를 확인·확정합니다. 아래에서 본인의 역할을 선택하면 해당
-            사용법으로 바로 이동합니다.
-          </p>
-        </div>
-        <div class="guide-role-links" aria-label="역할별 안내 바로가기">
-          <a href="#guide-reception"
-            ><span>01 · 접수자</span><strong>환자 등록과 사전 문진</strong
-            ><span aria-hidden="true">↓</span></a
-          >
-          <a href="#guide-examiner"
-            ><span>02 · 검사자</span><strong>검사 시작과 음성 녹음</strong
-            ><span aria-hidden="true">↓</span></a
-          >
-          <a href="#guide-reviewer"
-            ><span>03 · 검토자</span><strong>결과지 검토·확정·인쇄</strong
-            ><span aria-hidden="true">↓</span></a
-          >
-        </div>
-        <aside class="guide-before" aria-labelledby="guide-before-title">
-          <h3 id="guide-before-title">업무를 시작하기 전에</h3>
-          <ol>
-            <li>
-              <strong>병원 메인 PC와 같은 네트워크</strong>에 연결하고, 메인
-              PC의 서버가 실행 중인지 확인해 주세요.
-            </li>
-            <li>
-              <strong>접수자·검토자</strong>는 메인 프로그램의
-              <strong>서버 상태 → 메인 PC IP · 웹 접속</strong>에서 복사한
-              주소를 브라우저로 엽니다. 담당자 이름, 4자리 연결 코드, 역할을
-              입력해 접속합니다. 설치형 프로그램에서도 사용할 수 있습니다.
-            </li>
-            <li>
-              <strong>검사자</strong>는 설치형 프로그램으로 병원 시스템에
-              연결하고 검사자 역할을 사용합니다. 웹에서는 검사·마이크
-              녹음·풋스위치를 사용할 수 없습니다.
-            </li>
-          </ol>
+        <div class="download-guide-heading">
+          <div>
+            <p class="eyebrow dark">역할별 사용 안내</p>
+            <h2 id="guide-title">내 역할의 할 일을 한눈에.</h2>
+          </div>
           <p>
-            연결 코드나 주소를 모르시면 병원 메인 PC 담당자에게 확인해 주세요.
-            아래 화면은 실제 프로그램을 가상 데이터로 실행해 캡처했습니다.
-            접수·검토는 웹 화면, 검사는 설치형 화면 기준이며 버전에 따라 배치가
-            조금 다를 수 있습니다. 이미지를 누르면 새 탭에서 크게 볼 수
-            있습니다.
+            목록에서 필요한 업무를 선택하면<br />해당 화면과 사용법으로
+            이동합니다.
           </p>
-        </aside>
-        <p class="guide-handoff">
-          <strong>전체 업무 흐름</strong><span>접수 · 대기 환자 등록</span
-          ><span aria-hidden="true">→</span><span>검사 · 녹음 후 검사 종료</span
-          ><span aria-hidden="true">→</span><span>검토 · 결과지 확정</span>
-        </p>
-
-        <article
-          id="guide-reception"
-          class="role-guide"
-          aria-labelledby="reception-title"
-        >
-          <header class="role-guide-heading">
-            <p class="eyebrow dark">01 · 접수자 · 웹 또는 설치형</p>
-            <h3 id="reception-title">
-              환자 정보를 정확히 등록하고<br />검사실로 인계해 주세요.
-            </h3>
-            <p>
-              환자 → 검사 → 기본 상태 → 병력 → 복용약물 → 등록 확인 순서로
-              진행합니다. 문진을 나중에 작성하려면 검사 선택 단계에서 문진 건너뛰기를 선택할 수 있습니다. 접수 단계에서는 검사를 시작하지 않습니다.
-            </p>
-          </header>
-          <figure class="guide-figure">
-            <a
-              href="assets/guide/reception-list.png"
-              target="_blank"
-              rel="noopener"
-              aria-label="접수자 오늘의 검사 화면. 오른쪽 위 신규 환자 등록 버튼과 환자별 검사·대기 상태 — 새 탭에서 크게 보기"
-              ><img
-                src="assets/guide/reception-list.png"
-                width="2160"
-                height="1560"
-                loading="lazy"
-                decoding="async"
-                alt="접수자 오늘의 검사 화면. 오른쪽 위 신규 환자 등록 버튼과 환자별 검사·대기 상태"
-            /></a>
-            <figcaption>
-              시작 위치 · 오늘의 검사에서 신규 환자 등록을 선택합니다.
-              <a
-                href="assets/guide/reception-list.png"
-                target="_blank"
-                rel="noopener"
-                >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                ><span aria-hidden="true">↗</span></a
-              >
-            </figcaption>
-          </figure>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 01</p>
-              <h4>환자 정보를 입력합니다.</h4>
-              <p>
-                <strong>신규 환자 등록</strong>을 누른 뒤 환자번호, 이름,
-                생년월일, 성별을 확인하며 입력합니다. 환자번호는 자동으로
-                채워지므로 병원에서 사용하는 번호가 있다면 맞게 수정해 주세요.
-              </p>
-              <p>
-                이름만 확인하지 말고
-                <strong>환자번호와 생년월일도 함께 대조</strong>한 다음
-                <strong>다음</strong>을 누릅니다.
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/reception-patient.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="환자 등록의 환자 단계. 환자번호·이름·생년월일·성별 입력과 다음 버튼 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/reception-patient.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="환자 등록의 환자 단계. 환자번호·이름·생년월일·성별 입력과 다음 버튼"
-              /></a>
-              <figcaption>
-                환자 · 안내용 환자의 기본 정보 입력 예시
-                <a
-                  href="assets/guide/reception-patient.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 02</p>
-              <h4>검사 종류와 검진 구분을 선택합니다.</h4>
-              <p>
-                예정된 <strong>위내시경 또는 대장내시경</strong>을 선택하고, 각
-                검사의 <strong>공단검진·외래검진</strong> 구분을 확인합니다.
-              </p>
-              <p>
-                두 검사를 함께 받는 환자라면
-                <strong>두 검사 모두 선택</strong>해 주세요. 위와 대장의 검진
-                구분은 각각 지정합니다. 문진을 바로 작성하려면 <strong>다음</strong>을 누릅니다. 나중에 작성하려면 <strong>문진 건너뛰기</strong>를 눌러 등록 확인 단계로 이동한 뒤 <strong>대기 환자로 등록</strong>을 선택합니다. 시술의·담당자 정보는 유지되고 임상 항목은 미확인으로 저장됩니다.
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/reception-procedure.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="검사 단계. 위내시경·대장내시경과 검사별 공단검진·외래검진 선택 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/reception-procedure.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="검사 단계. 위내시경·대장내시경과 검사별 공단검진·외래검진 선택"
-              /></a>
-              <figcaption>
-                검사 · 위와 대장 검사는 각각 설정합니다.
-                <a
-                  href="assets/guide/reception-procedure.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <aside class="guide-check" id="pre-exam-edit"><strong>문진을 나중에 작성하거나 고치려면</strong><p>접수자 또는 검토자로 접속해 <strong>오늘의 검사 또는 환자 기록 → 해당 환자의 검사 행 → 사전 문진 수정</strong>을 선택합니다. 환자번호와 검사 종류를 확인한 뒤 필요한 항목을 입력하고 <strong>사전 문진 저장</strong>을 누릅니다. 확인하지 않은 항목은 비워 두면 미확인으로 저장됩니다. 저장 후 다시 열어 변경값을 확인하세요. 위·대장 검사가 모두 있으면 수정할 검사 행을 각각 선택합니다. 확정된 결과지 원본은 이 작업으로 변경되지 않습니다.</p></aside>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 03</p>
-              <h4>환자에게 확인한 문진 내용을 기록합니다.</h4>
-              <p>
-                <strong>기본 상태 → 병력 → 복용약물</strong>을 차례로
-                입력합니다. 금식, 동의서, 보호자 동반, 알레르기와 병력, 복용약물
-                등 화면의 항목을 환자에게 확인해 주세요. 아래 항목은 화면을
-                스크롤해 볼 수 있습니다.
-              </p>
-              <p>
-                항응고제·항혈소판제 복용 및 중단 여부 등은
-                <strong>확인한 사실대로</strong> 기록합니다. 확인되지 않은
-                내용을 임의로 “없음”으로 처리하지 말고 참고사항에 남기고 검사
-                담당자에게 전달해 주세요.
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/reception-intake.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="기본 상태 문진 화면. 동의서·금식·전신 상태·보호자 등 입력 항목 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/reception-intake.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="기본 상태 문진 화면. 동의서·금식·전신 상태·보호자 등 입력 항목"
-              /></a>
-              <figcaption>
-                문진 · 기본 상태를 입력하고 병력·복용약물 단계까지 진행합니다.
-                <a
-                  href="assets/guide/reception-intake.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 04</p>
-              <h4>등록 내용을 확인하고 대기 환자로 등록합니다.</h4>
-              <p>
-                <strong>등록 확인</strong>에서 환자 정보, 검사 종류, 문진 요약을
-                다시 읽습니다. 수정할 내용이 있으면 <strong>이전</strong>으로
-                돌아가 고칩니다.
-              </p>
-              <p>
-                확인이 끝나면 <strong>대기 환자로 등록</strong>을 누릅니다.
-                오늘의 검사 목록에 해당 환자가 <strong>대기</strong> 상태로
-                보이는지 확인하고 검사실에 인계해 주세요. 위·대장 동시 등록 시
-                같은 환자가 검사별로 두 줄 표시됩니다.
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/reception-confirm.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="등록 확인 단계. 환자·검사·사전 문진 요약과 대기 환자로 등록 버튼 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/reception-confirm.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="등록 확인 단계. 환자·검사·사전 문진 요약과 대기 환자로 등록 버튼"
-              /></a>
-              <figcaption>
-                등록 확인 · 최종 확인 후 대기 환자로 등록합니다.
-                <a
-                  href="assets/guide/reception-confirm.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <aside class="guide-check">
-            <strong>접수 완료 확인</strong>
-            <p>
-              환자 정보와 검사 구분이 맞고, 목록에 대기 상태로 표시되면 접수가
-              끝났습니다. 등록 실패 안내가 나오면 연결을 확인한 뒤 목록에서 등록
-              여부를 먼저 확인해 중복 접수를 피해주세요.
-            </p>
-          </aside>
-        </article>
-        <article
-          id="guide-examiner"
-          class="role-guide"
-          aria-labelledby="examiner-title"
-        >
-          <header class="role-guide-heading">
-            <p class="eyebrow dark">02 · 검사자 · 설치형 프로그램</p>
-            <h3 id="examiner-title">
-              환자와 검사를 확인하고<br />녹음부터 종료까지 진행합니다.
-            </h3>
-            <p>
-              대기 환자 선택 → 문진 확인 → 검사 시작 → 녹음 → 녹음 중지 → 검사
-              종료 순서입니다.
-            </p>
-          </header>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 01</p>
-              <h4>대기 환자를 선택하고 검사를 시작합니다.</h4>
-              <p>
-                <strong>오늘의 검사</strong>에서 진행할 환자의 검사 행을
-                선택합니다. 환자번호·이름·생년월일과
-                <strong>위·대장 검사 구분</strong>을 확인하고,
-                <strong>사전 문진 보기</strong>로 접수 내용을 확인합니다.
-              </p>
-              <p>
-                마이크가 연결되어 있는지 확인한 후 <strong>검사 시작</strong>을
-                누릅니다. 이 버튼은 검사를 진행 상태로 바꾸며,
-                <strong
-                  >음성 녹음은 이어서 녹음 시작을 눌러야 시작됩니다.</strong
-                >
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/exam-start.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="검사자 검사 콘솔. 환자 정보와 사전 문진 보기·검사 시작 버튼 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/exam-start.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="검사자 검사 콘솔. 환자 정보와 사전 문진 보기·검사 시작 버튼"
-              /></a>
-              <figcaption>
-                검사 전 · 선택한 환자와 검사 종류를 확인합니다.
-                <a
-                  href="assets/guide/exam-start.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 02</p>
-              <h4>필요한 내용을 녹음하고 검사를 종료합니다.</h4>
-              <p>
-                <strong>녹음 시작</strong>을 누르고 실제 녹음 상태와 시간 표시를
-                확인한 뒤 소견을 말합니다. 잠시 멈출 때는
-                <strong>녹음 중지</strong>를 누르세요. 다시 녹음하면 별도의 녹음
-                조각이 이어서 보관됩니다.
-              </p>
-              <p>
-                검사자 역할의 Windows 앱을 열면 풋스위치 권한을 자동 요청합니다. <strong>Endoumi Foot Switch Connection</strong>을 확인하고 Windows 권한 창에서 <strong>예</strong>를 선택하세요. 취소했다면 <strong>승인하고 연결</strong>로 다시 승인합니다. 장치 연결과 시험용 녹음 시작·중지를 확인한 뒤 사용합니다.
-                버튼으로도 녹음을 제어할 수 있습니다. 검사 중에는 현재 환자와
-                검사 종류가 맞는지 계속 확인해 주세요.
-              </p>
-              <p>
-                마지막 녹음을 <strong>중지</strong>한 뒤
-                <strong>검사 종료</strong>를 누릅니다. 녹음 중에는 검사 종료
-                버튼을 사용할 수 없습니다. 저장된 녹음이 있으면 AI 초안 준비가
-                이어지며, 검토자가 결과지를 확인합니다.
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/exam-record.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="검사 시작 후 콘솔. 녹음 시작과 검사 종료 버튼, 녹음 목록 영역 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/exam-record.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="검사 시작 후 콘솔. 녹음 시작과 검사 종료 버튼, 녹음 목록 영역"
-              /></a>
-              <figcaption>
-                검사 중 · 녹음 시작과 검사 종료는 서로 다른 동작입니다.
-                <a
-                  href="assets/guide/exam-record.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <aside class="guide-check">
-            <strong>검사 완료 확인</strong>
-            <p>
-              진행 중인 녹음이 없고 검사가 종료되어 검토 단계로 넘어갔는지
-              확인해 주세요. 위·대장을 함께 받는 환자는 각 검사 행에서
-              시작·녹음·종료를 각각 진행합니다.
-            </p>
-          </aside>
-        </article>
-        <article
-          id="guide-reviewer"
-          class="role-guide"
-          aria-labelledby="reviewer-title"
-        >
-          <header class="role-guide-heading">
-            <p class="eyebrow dark">03 · 검토자 · 웹 또는 설치형</p>
-            <h3 id="reviewer-title">
-              초안을 실제 검사와 대조하고<br />최종 결과지를 확정해 주세요.
-            </h3>
-            <p>
-              검사가 끝난 기록 선택 → 녹음·초안 확인 → 항목 수정·저장 → 결과지
-              확정 → 인쇄 순서입니다. AI가 만든 내용은 검토 전 초안입니다.
-            </p>
-          </header>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 01</p>
-              <h4>종료된 검사를 열고 녹음과 초안을 확인합니다.</h4>
-              <p>
-                <strong>오늘의 검사</strong>에서 검토할 환자의 검사 행을 엽니다.
-                환자와 검사 구분을 확인하고, 녹음이 있으면 재생해 실제 검사
-                내용과 대조합니다.
-              </p>
-              <p>
-                초안이 준비되면 <strong>결과지 검토</strong> 버튼으로 엽니다.
-                버튼에 “위내시경 결과지 검토”처럼 검사명이 함께 표시될 수
-                있습니다. <strong>결과지 준비 중</strong>에도 기다리지 않고 직접 입력·검토로 진행할 수 있습니다. 초안이 없거나 분석이 실패했다면
-                <strong>직접 입력·검토</strong>로 필요한 내용을 직접 작성할 수
-                있습니다.
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/review-console.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="검토자 검사 콘솔. 종료된 검사와 직접 입력·검토 버튼 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/review-console.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="검토자 검사 콘솔. 종료된 검사와 직접 입력·검토 버튼"
-              /></a>
-              <figcaption>
-                검토 시작 · 예시는 녹음이 없는 종료 검사로, 직접 입력·검토를
-                사용합니다.
-                <a
-                  href="assets/guide/review-console.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <section class="guide-step">
-            <div class="guide-step-copy">
-              <p class="guide-step-number">STEP 02</p>
-              <h4>결과지 항목을 수정하고 확정합니다.</h4>
-              <p>
-                결과지의 기본 정보, 소견, 결론 등 각 항목을 실제 검사 내용과
-                비교합니다. <strong>수정할 항목을 선택</strong>해 내용을
-                입력하고 <strong>적용 및 저장</strong>을 누릅니다. 저장 실패
-                안내가 나오면 연결 상태를 확인하고 다시 저장해 주세요.
-              </p>
-              <p>
-                빈 항목과 미확인 항목을 점검한 뒤 <strong>결과지 확정</strong>을
-                누릅니다. 미확인 항목 안내가 나오면
-                <strong>돌아가서 확인</strong>해 내용을 검토합니다. 목록의 해당
-                검사 상태가 <strong>완료</strong>로 바뀌었는지 확인해 주세요.
-              </p>
-              <p>
-                최종 결과를 확인한 후 <strong>인쇄 미리보기</strong>로 양식을
-                점검하고 <strong>인쇄</strong>에서 언어를 선택해 출력합니다.
-                위·대장 검사는 각각 검토·확정합니다. 확정된 결과를 수정했다면
-                <strong>수정본 확정</strong>까지 진행해 주세요.
-              </p>
-            </div>
-            <figure class="guide-figure">
-              <a
-                href="assets/guide/review-report.png"
-                target="_blank"
-                rel="noopener"
-                aria-label="결과지 검토 화면. 항목별 수정 영역과 인쇄 미리보기·인쇄·결과지 확정 버튼 — 새 탭에서 크게 보기"
-                ><img
-                  src="assets/guide/review-report.png"
-                  width="2160"
-                  height="1560"
-                  loading="lazy"
-                  decoding="async"
-                  alt="결과지 검토 화면. 항목별 수정 영역과 인쇄 미리보기·인쇄·결과지 확정 버튼"
-              /></a>
-              <figcaption>
-                결과지 · 예시는 수기 입력 전 화면입니다. 항목을 확인·작성한 뒤
-                확정합니다.
-                <a
-                  href="assets/guide/review-report.png"
-                  target="_blank"
-                  rel="noopener"
-                  >화면 크게 보기 <span class="sr-only">(새 탭)</span
-                  ><span aria-hidden="true">↗</span></a
-                >
-              </figcaption>
-            </figure>
-          </section>
-          <aside class="guide-check">
-            <strong>검토 완료 확인</strong>
-            <p>
-              항목 수정만으로 최종 확정이 끝나지는 않습니다. 결과지 확정 성공
-              안내와 검사별 완료 상태를 확인해 주세요. 출력본도 환자와 검사
-              구분이 맞는지 확인한 뒤 전달합니다.
-            </p>
-          </aside>
-        </article>
-        <div class="guide-faq" aria-labelledby="guide-faq-title">
-          <h3 id="guide-faq-title">사용 중 막히면 먼저 확인해 보세요.</h3>
-          <details>
-            <summary>웹 주소가 열리지 않아요.</summary>
-            <p>
-              메인 PC가 켜져 있고 서버가 실행 중인지, 같은 병원 네트워크에
-              연결되어 있는지 확인합니다. 메인 프로그램의 서버 상태에서 웹
-              주소를 다시 복사해 주세요. /web/ 화면이 없으면 메인 프로그램의
-              업데이트 여부를 담당자에게 확인합니다.
-            </p>
-          </details>
-          <details>
-            <summary>연결이 풀렸거나 환자 목록이 갱신되지 않아요.</summary>
-            <p>
-              웹은 새로고침하거나 접속 시간이 만료되면 다시 연결해야 합니다.
-              담당자 이름, 현재 연결 코드와 역할로 재접속해 주세요. 서버를
-              사용하는 업무 화면은 약 3초마다 변경을 확인합니다. 연결 오류가
-              보이면 미저장 입력 내용을 확인한 뒤 네트워크와 서버 상태를
-              점검합니다.
-            </p>
-          </details>
-          <details>
-            <summary>검사 시작이나 녹음이 되지 않아요.</summary>
-            <p>
-              설치형 프로그램의 검사자 역할인지 확인합니다. 마이크 연결과
-              운영체제 마이크 권한을 점검해 주세요. 풋스위치가 동작하지 않으면
-              장치 연결·권한을 확인하고 화면의 녹음 버튼을 사용합니다. 검사 시작
-              후 녹음 시작을 별도로 눌러야 합니다.
-            </p>
-          </details>
-          <details>
-            <summary>AI 초안이 없거나 결과지 저장에 실패했어요.</summary>
-            <p>
-              분석 준비 중이거나 실패했다면 직접 입력·검토로 계속 진행할 수 있습니다. 오류가 이어지면 메인 PC
-              담당자에게 AI 설정과 연결 확인을 요청합니다. 직접 입력·검토로 수기
-              작성할 수 있습니다. 저장 실패 시 성공 안내가 나올 때까지 저장·확정
-              여부를 확인하고, 목록의 완료 상태도 확인해 주세요.
-            </p>
-          </details>
-          <p class="guide-signout">
-            <strong>공용 PC에서 업무를 마쳤다면</strong> 웹 화면 오른쪽 위의
-            <strong>로그아웃</strong>을 눌러 접속을 종료해 주세요.
-          </p>
-          <a class="guide-top" href="#user-guide"
-            >역할 선택으로 돌아가기 <span aria-hidden="true">↑</span></a
+        </div>
+        <div class="download-role-grid">
+          <a
+            class="download-role-link"
+            href="guide/reception.html"
+            id="guide-reception"
+            ><span class="download-role-meta">웹 · 설치형</span>
+            <h3>접수자<span aria-hidden="true">↗</span></h3>
+            <p>환자를 등록하고 검사실로 인계합니다.</p>
+            <ul>
+              <li>환자 정보 확인·입력</li>
+              <li>검사 종류·검진 구분 선택</li>
+              <li>사전 문진 입력 또는 생략</li>
+              <li>대기 환자로 등록·인계</li>
+              <li>등록 후 문진만 수정</li>
+            </ul>
+            <strong
+              >접수자 할 일 보기 <span aria-hidden="true">→</span></strong
+            ></a
+          ><a
+            class="download-role-link"
+            href="guide/examiner.html"
+            id="guide-examiner"
+            ><span class="download-role-meta">설치형 프로그램</span>
+            <h3>검사자<span aria-hidden="true">↗</span></h3>
+            <p>환자 확인부터 녹음·검사 종료까지 진행합니다.</p>
+            <ul>
+              <li>마이크·풋스위치 준비</li>
+              <li>환자·문진 확인 후 검사 시작</li>
+              <li>음성 녹음 시작·중지</li>
+              <li>검사 종료·검토자 인계</li>
+            </ul>
+            <strong
+              >검사자 할 일 보기 <span aria-hidden="true">→</span></strong
+            ></a
+          ><a
+            class="download-role-link"
+            href="guide/reviewer.html"
+            id="guide-reviewer"
+            ><span class="download-role-meta">웹 · 설치형</span>
+            <h3>검토자<span aria-hidden="true">↗</span></h3>
+            <p>결과지를 확인하고 최종 확정·인쇄합니다.</p>
+            <ul>
+              <li>검사·녹음·초안 확인</li>
+              <li>사전 문진 확인·수정</li>
+              <li>결과지 항목 수정·저장</li>
+              <li>결과지 확정·완료 상태 확인</li>
+              <li>결과지 미리보기·인쇄</li>
+            </ul>
+            <strong
+              >검토자 할 일 보기 <span aria-hidden="true">→</span></strong
+            ></a
           >
         </div>
-      </section>
-
-      <section class="install-help">
-        <div class="section install-help-inner">
-          <div class="section-intro light reveal">
-            <p class="eyebrow">설치 중 안내가 필요할 때</p>
-            <h2>운영체제별 안내</h2>
-            <p class="section-description">
-              코드 서명 전 배포본에서는 운영체제의 보안 안내가 표시될 수
-              있습니다.
-            </p>
-          </div>
-          <div class="help-list reveal">
-            <details>
-              <summary>
-                <span>macOS</span
-                ><strong>앱을 열 수 없다는 안내가 표시될 때</strong>
-              </summary>
-              <div class="help-content">
-                <ol>
-                  <li>
-                    DMG에서 <strong>Endoumi</strong>를
-                    <strong>응용 프로그램</strong> 폴더로 옮긴 뒤 DMG 창을
-                    닫습니다.
-                  </li>
-                  <li>
-                    <strong>Finder → 응용 프로그램 → Endoumi</strong>를 열고,
-                    경고가 표시되면 <strong>완료</strong>를 누릅니다.
-                  </li>
-                  <li>
-                    <strong>시스템 설정 → 개인정보 보호 및 보안</strong>의 보안
-                    영역에서 <strong>그래도 열기</strong>를 선택합니다.
-                  </li>
-                  <li>
-                    확인 창에서 앱 이름을 확인한 뒤 <strong>열기</strong>를
-                    누릅니다.
-                  </li>
-                </ol>
-                <p>
-                  설정에 엔도우미가 보이지 않으면 응용 프로그램 폴더에서 앱을
-                  다시 열어 경고를 띄운 직후 확인하세요.
-                  <a
-                    href="https://support.apple.com/ko-kr/102445"
-                    target="_blank"
-                    rel="noreferrer"
-                    >Apple 공식 안내</a
-                  >
-                </p>
-              </div>
-            </details>
-            <details>
-              <summary>
-                <span>Windows</span
-                ><strong>“Windows의 PC 보호”가 표시될 때</strong>
-              </summary>
-              <div class="help-content">
-                <ol>
-                  <li>경고 창에서 <strong>추가 정보</strong>를 선택합니다.</li>
-                  <li>
-                    파일 이름이 엔도우미 설치 파일인지 확인한 뒤
-                    <strong>실행</strong>을 누릅니다.
-                  </li>
-                  <li>
-                    실행 버튼이 없다면 병원 보안 정책에서 차단한 상태일 수
-                    있으므로 전산 담당자에게 설치 허용을 요청합니다.
-                  </li>
-                </ol>
-                <p>
-                  설치를 위해 Windows 보안 기능 전체를 끄지는 마세요.
-                  <a
-                    href="https://learn.microsoft.com/ko-kr/windows/apps/package-and-deploy/smartscreen-reputation"
-                    target="_blank"
-                    rel="noreferrer"
-                    >Microsoft 공식 안내</a
-                  >
-                </p>
-              </div>
-            </details>
-          </div>
+        <div class="download-guide-utilities">
+          <a href="guide/start.html"
+            ><span>처음 사용한다면</span><strong>설치·병원 연결 →</strong></a
+          ><a href="guide/update.html" id="update-guide"
+            ><span>기존 사용자라면</span><strong>Windows 업데이트 →</strong></a
+          ><a href="guide/support.html"
+            ><span>도움이 필요하다면</span
+            ><strong>상황별 문제 해결 →</strong></a
+          >
         </div>
+        <p class="download-version-note" id="latest-features">
+          Windows 0.1.23 기준 · 문진 생략·문진 수정·풋스위치 승인 안내 포함
+          <a href="guide/update.html#release-notes">변경 사항 보기 →</a>
+        </p>
       </section>
 
-      <section id="resources" class="download-resources section">
+      <section class="download-resources section" id="resources">
         <div class="section-intro reveal">
           <p class="eyebrow dark">자료실</p>
-          <h2>최신 설명 자료와<br />업데이트 안내를 받아 보세요.</h2><p class="guide-lead">2026년 12월 4일 · Windows 0.1.23 기준. 한국어·영문 소개서와 상세 업데이트 안내서를 제공합니다.</p>
+          <h2>최신 설명 자료와<br />업데이트 안내를 받아 보세요.</h2>
+          <p class="guide-lead">
+            2026년 12월 4일 · Windows 0.1.23 기준. 한국어·영문 소개서와 상세
+            업데이트 안내서를 제공합니다.
+          </p>
         </div>
         <div class="resource-links reveal">
-          <a href="downloads/Endoumi-Windows-Update-Guide-KO.pdf?v=0.1.23" download><span><small>한국어 · PDF · 2쪽</small><strong>Windows 업데이트 상세 안내</strong></span><span aria-hidden="true">↓</span></a>
-          <a href="downloads/Endoumi-Brochure-KO-A4.pdf?v=0.1.23" download
+          <a
+            download=""
+            href="downloads/Endoumi-Windows-Update-Guide-KO.pdf?v=0.1.23"
+            ><span
+              ><small>한국어 · PDF · 2쪽</small
+              ><strong>Windows 업데이트 상세 안내</strong></span
+            ><span aria-hidden="true">↓</span></a
+          >
+          <a download="" href="downloads/Endoumi-Brochure-KO-A4.pdf?v=0.1.23"
             ><span
               ><small>한국어 · PDF</small
               ><strong>엔도우미 제품 소개서</strong></span
             ><span aria-hidden="true">↓</span></a
           >
-          <a href="downloads/Endoumi-Brochure-EN-A4.pdf?v=0.1.23" download
+          <a download="" href="downloads/Endoumi-Brochure-EN-A4.pdf?v=0.1.23"
             ><span
               ><small>English · PDF</small
               ><strong>Endoumi product brochure</strong></span
@@ -846,7 +218,6 @@
           >
         </div>
       </section>
-
       <section class="download-back">
         <p>엔도우미가 병원의 검사 흐름을 어떻게 잇는지 궁금하신가요?</p>
         <a href="index.html"
@@ -854,10 +225,9 @@
         >
       </section>
     </main>
-
     <footer>
       <a class="brand footer-brand" href="index.html"
-        ><span class="brand-mark" aria-hidden="true">E</span
+        ><span aria-hidden="true" class="brand-mark">E</span
         ><span class="brand-name">엔도우미</span></a
       >
       <p>내시경 업무를 더 매끄럽게</p>

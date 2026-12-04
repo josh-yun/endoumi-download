@@ -1,347 +1,1090 @@
-/* Role guides share the download page's typography and color system. */
+/* Download hub and task-based user manual. See DESIGN.md. */
+.guide-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
 .guide-entry {
   display: inline-flex;
-  gap: 16px;
-  align-items: center;
-  margin-top: 18px;
-  padding: 12px 0;
+  padding: 10px 0;
   color: var(--navy-700);
   font-size: 15px;
-  font-weight: 750;
-  border-bottom: 1px solid var(--navy-700);
+  font-weight: 700;
+  border-bottom: 1px solid var(--line);
 }
-.user-guide {
-  padding-top: 0;
+.download-guide-hub {
+  padding-top: 32px;
+  padding-bottom: 64px;
 }
-.guide-lead {
-  max-width: 720px;
-  margin: 26px 0 0;
+.download-guide-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+.download-guide-heading h2 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+  letter-spacing: -0.045em;
+  line-height: 1.3;
+}
+.download-guide-heading .eyebrow {
+  margin-bottom: 10px;
+}
+.download-guide-heading > p {
   color: var(--muted);
-  font-size: 17px;
-  line-height: 1.9;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
 }
-.guide-role-links {
+.download-role-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  margin: 46px 0;
+  gap: 24px;
 }
-.guide-role-links a {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  padding: 24px 0;
-  border-top: 2px solid var(--navy-900);
-  border-bottom: 1px solid var(--line);
+.download-role-link {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 22px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--navy-700);
+  border-radius: 4px;
+  background: white;
   transition:
-    color 180ms ease,
-    border-color 180ms ease;
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
-.guide-role-links a:hover {
+.download-role-link:hover {
+  background: var(--blue-100);
+  border-color: var(--navy-700);
+}
+.download-role-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+.download-role-link h3 {
+  display: flex;
+  justify-content: space-between;
+  margin: 10px 0;
+  font-size: 26px;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+}
+.download-role-link h3 span {
+  font-size: 22px;
   color: var(--navy-700);
-  border-bottom-color: var(--navy-700);
 }
-.guide-role-links a > span:first-child {
-  grid-column: 1 / -1;
+.download-role-link p {
   color: var(--muted);
   font-size: 14px;
+  line-height: 1.8;
+  margin: 0;
+  min-height: 50px;
 }
-.guide-role-links strong {
-  font-size: 19px;
-  line-height: 1.5;
-  letter-spacing: -0.03em;
+.download-role-link ul {
+  padding-left: 18px;
+  margin: 18px 0 24px;
+  font-size: 14px;
+  line-height: 1.9;
 }
-.guide-before {
-  padding: 30px 32px;
+.download-role-link > strong {
+  margin-top: auto;
+  color: var(--navy-700);
+  font-size: 15px;
+}
+.download-guide-utilities {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+}
+.download-guide-utilities a {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+.download-guide-utilities span {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.download-guide-utilities strong {
+  font-size: 16px;
+}
+.download-version-note {
+  margin: 24px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.download-version-note a {
+  margin-left: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.download-page .download-resources {
+  padding-top: 48px;
+  padding-bottom: 64px;
+}
+
+.manual-page {
+  background: var(--paper);
+}
+/* Product-site mobile menus must not turn guide navigation into an overlay. */
+.manual-header-links,
+.manual-role-nav,
+.manual-task-nav,
+.manual-pagination {
+  position: static;
+  top: auto;
+  left: auto;
+  right: auto;
+  width: auto;
+  flex-direction: row;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.manual-skip {
+  position: fixed;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  background: white;
+  padding: 12px;
+}
+.manual-skip:focus {
+  top: 12px;
+}
+.manual-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 78px;
+  padding: 12px max(24px, calc((100vw - 1320px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: white;
+}
+.manual-header .brand-mark {
+  background: var(--navy-900);
+  color: white;
+  border-color: var(--navy-900);
+}
+.manual-header-links {
+  display: flex;
+  position: static;
+  flex-direction: row;
+  width: auto;
+  gap: 24px;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  font-size: 14px;
+}
+.manual-header-links a {
+  display: inline-flex;
+  padding: 8px 0;
+  border: 0;
+  min-height: 44px;
+}
+.manual-header-links a[aria-current] {
+  color: var(--navy-700);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.manual-container {
+  max-width: 1368px;
+  margin: auto;
+  padding: 24px;
+}
+.manual-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+.manual-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: #87999f;
+}
+.manual-breadcrumb a:hover {
+  text-decoration: underline;
+}
+.manual-page-title {
+  margin: 0 0 24px;
+}
+.manual-page-title .eyebrow {
+  margin-bottom: 8px;
+}
+.manual-page h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 2.7vw, 36px);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.04em;
+}
+.manual-page-title > p:last-child {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.manual-role-nav {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.manual-role-nav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 28px;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  font-size: 15px;
+  min-height: 52px;
+  transition: background-color 150ms ease;
+}
+.manual-role-nav a:hover {
   background: var(--blue-100);
 }
-.guide-before h3 {
-  margin-bottom: 16px;
-  font-size: 21px;
+.manual-role-nav a[aria-current] {
+  color: var(--navy-700);
+  border-color: var(--navy-700);
+  background: var(--blue-100);
 }
-.guide-before ol {
-  margin: 0;
-  padding-left: 24px;
+.manual-role-nav strong {
+  font-size: 17px;
 }
-.guide-before li {
-  margin: 12px 0;
-  padding-left: 5px;
-  line-height: 1.85;
+.manual-role-nav span {
+  font-size: 12px;
 }
-.guide-before > p {
-  margin: 22px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.85;
+.manual-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 48px;
+  padding-bottom: 20px;
 }
-.guide-handoff {
+.manual-section-heading {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  margin: 28px 0 0;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.7;
-}
-.guide-handoff strong {
-  color: var(--ink);
-}
-.role-guide {
-  padding-top: 100px;
-}
-.role-guide-heading {
-  margin-bottom: 38px;
-}
-.role-guide-heading h3 {
-  margin: 0 0 22px;
-  font-size: clamp(28px, 3.4vw, 44px);
-  line-height: 1.3;
-  letter-spacing: -0.05em;
-}
-.role-guide-heading > p:last-child {
-  max-width: 780px;
-  margin: 0;
-  color: var(--muted);
-  line-height: 1.85;
-}
-.guide-figure {
-  min-width: 0;
-  margin: 0;
-}
-.guide-figure > a {
-  display: block;
-  overflow: hidden;
-  border: 1px solid #c5cfd3;
-  border-radius: 6px;
-  background: #dce2e5;
-}
-.guide-figure img {
-  width: 100%;
-  height: auto;
-  transition: opacity 180ms ease;
-}
-.guide-figure > a:hover img {
-  opacity: 0.9;
-}
-.guide-figure figcaption {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px 16px;
-  margin-top: 12px;
+  align-items: center;
+  gap: 16px;
+}
+.manual-section-heading h2 {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+.manual-section-heading > span {
+  color: var(--muted);
+  font-size: 13px;
+}
+.manual-list-description {
+  margin: 10px 0 18px;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.manual-tasks {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.manual-tasks li {
+  border-bottom: 1px solid var(--line);
+}
+.manual-tasks a {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 16px;
+  padding: 17px 12px 17px 0;
+  min-height: 84px;
+  transition: background-color 150ms ease;
+}
+.manual-tasks a:hover {
+  background: var(--blue-100);
+}
+.manual-task-number {
+  align-self: start;
+  padding-top: 3px;
+  font-size: 15px;
+  color: var(--navy-700);
+  font-variant-numeric: tabular-nums;
+}
+.manual-tasks a > span:nth-child(2) {
+  display: grid;
+  gap: 4px;
+}
+.manual-tasks strong {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 650;
+}
+.manual-tasks a > span:nth-child(2) > span {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.7;
 }
-.guide-figure figcaption a {
+.manual-task-arrow {
+  font-size: 20px;
+  color: var(--navy-700);
+}
+.manual-context {
+  padding-top: 0;
+}
+.manual-context section {
+  padding: 22px 24px;
+  background: var(--blue-100);
+  margin-bottom: 16px;
+  border-left: 2px solid var(--navy-700);
+}
+.manual-context h2 {
+  font-size: 17px;
+  margin: 0 0 10px;
+}
+.manual-context-label {
+  font-size: 12px;
+  color: var(--navy-700);
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+.manual-context section > p:not(.manual-context-label) {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.manual-context a {
+  display: inline-block;
+  padding-top: 14px;
+  font-size: 13px;
   color: var(--navy-700);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.role-guide > .guide-figure {
-  max-width: 900px;
-  margin-bottom: 44px;
+.manual-caption {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.85;
 }
-.guide-step {
+.manual-workspace {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.manual-sidebar {
+  position: sticky;
+  top: 24px;
+}
+.manual-back {
+  display: block;
+  padding: 0 12px 18px 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy-700);
+}
+.manual-task-nav {
+  display: block;
+  position: static;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.manual-task-nav ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+.manual-task-nav a {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  border: 0;
+  padding: 14px 12px;
+  min-height: 48px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+.manual-task-nav a:hover {
+  background: var(--blue-100);
+}
+.manual-task-nav a[aria-current] {
+  background: var(--blue-100);
+  color: var(--navy-700);
+  box-shadow: inset 3px 0 var(--navy-700);
+  font-weight: 700;
+}
+.manual-task-nav a > span:first-child {
+  font-size: 12px;
+  line-height: 2;
+  font-variant-numeric: tabular-nums;
+}
+.manual-sidebar-help {
+  display: block;
+  padding: 18px 12px;
+  border-top: 1px solid var(--line);
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.manual-detail {
+  min-width: 0;
+}
+.manual-detail-heading {
+  margin-bottom: 24px;
+}
+.manual-detail-heading .eyebrow {
+  margin-bottom: 8px;
+}
+.manual-detail-heading > p:last-child {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.manual-instructions {
   display: grid;
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 44px;
+  gap: 28px;
   align-items: start;
-  padding: 40px 0;
-  border-top: 1px solid var(--line);
 }
-.guide-step-number {
-  margin-bottom: 12px;
-  color: var(--navy-700);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-.guide-step h4 {
-  margin: 0 0 18px;
-  font-size: 24px;
-  line-height: 1.4;
-  letter-spacing: -0.04em;
-}
-.guide-step-copy > p:not(.guide-step-number) {
-  margin: 0 0 16px;
-  color: #43536a;
-  font-size: 16px;
-  line-height: 1.95;
-}
-.guide-step-copy strong {
-  color: var(--ink);
-  font-weight: 750;
-}
-.guide-check {
-  padding: 24px 28px;
-  border-left: 3px solid var(--navy-700);
-  background: #eaf0f7;
-}
-.guide-check > strong {
+.manual-instructions h2 {
   font-size: 17px;
+  margin: 0 0 18px;
 }
-.guide-check p {
-  margin: 10px 0 0;
-  color: #43536a;
+.manual-actions {
+  padding-left: 22px;
+  margin: 0;
+}
+.manual-actions li {
+  padding-left: 4px;
+  margin: 0 0 18px;
+  font-size: 15px;
   line-height: 1.9;
+}
+.manual-actions li::marker {
+  color: var(--navy-700);
+  font-weight: 700;
+}
+.manual-note {
+  padding: 16px;
+  background: #f1f4f3;
+  margin-top: 20px;
+}
+.manual-note > strong {
+  font-size: 13px;
+}
+.manual-note > p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.85;
+}
+.manual-screen {
+  margin: 0;
+  min-width: 0;
+}
+.manual-screen > a {
+  display: block;
+  border: 1px solid #c5cfd3;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #dce2e5;
+  cursor: zoom-in;
+}
+.manual-screen img {
+  width: 100%;
+  height: auto;
+}
+.manual-screen figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.manual-screen figcaption a {
+  color: var(--navy-700);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 4px 0;
+}
+.manual-done {
+  margin: 28px 0 0;
+  padding: 18px 22px;
+  background: var(--blue-100);
+  border-left: 3px solid var(--navy-700);
+}
+.manual-done strong {
+  font-size: 14px;
+}
+.manual-done p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.85;
+}
+.manual-pagination {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 26px 0 12px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  position: static;
+  background: transparent;
+  box-shadow: none;
+}
+.manual-pagination a {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 8px 0;
+  border: 0;
+  min-height: 66px;
+}
+.manual-pagination a:last-child {
+  text-align: right;
+}
+.manual-pagination a > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.manual-pagination strong {
+  font-size: 15px;
+  font-weight: 650;
+  line-height: 1.6;
+  color: var(--navy-700);
+}
+.manual-instructions-text {
+  display: block;
+  max-width: 850px;
+}
+.manual-instructions-text .manual-actions li {
+  font-size: 17px;
+  line-height: 2;
+  margin-bottom: 26px;
+}
+.manual-role-overviews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding: 10px 0 32px;
+}
+.manual-role-overviews .manual-section-heading {
+  display: block;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 16px;
+}
+.manual-role-overviews .manual-section-heading h2 a {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+.manual-role-overviews ol {
+  padding-left: 20px;
+  margin: 12px 0 0;
+}
+.manual-role-overviews li {
+  padding: 0 0 0 6px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.manual-role-overviews li a {
+  display: block;
+  padding: 10px 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--line);
+}
+.manual-utility-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  color: var(--navy-700);
+  font-size: 14px;
+}
+.manual-utility-links a {
+  padding: 8px 0;
+}
+.manual-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  max-width: 1368px;
+  margin: 28px auto 0;
+  padding: 24px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 13px;
+}
+.screen-dialog {
+  width: min(96vw, 1600px);
+  max-width: 96vw;
+  max-height: 96dvh;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+}
+.screen-dialog::backdrop {
+  background: rgba(17, 46, 50, 0.78);
+}
+.screen-dialog form {
+  display: flex;
+  justify-content: flex-end;
+  position: sticky;
+  top: 0;
+  margin: 0 0 12px;
+}
+.screen-dialog button {
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+  cursor: pointer;
+}
+.screen-dialog img {
+  width: 100%;
+  height: auto;
+}
+.screen-dialog p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 12px 0 0;
+}
+body:has(.screen-dialog[open]) {
+  overflow: hidden;
+}
+.manual-reference {
+  max-width: 1056px;
+}
+.manual-reference .section {
+  padding: 24px 0;
+  display: block;
+}
+.manual-reference .quick-start .section-intro {
+  display: none;
+}
+.manual-reference .quick-start-list li {
+  padding: 18px 0;
+}
+.manual-reference .quick-start-list h3 {
+  font-size: 19px;
+}
+.manual-reference .quick-start-list p {
+  line-height: 1.9;
+}
+.guide-before {
+  padding: 24px;
+  background: var(--blue-100);
+}
+.guide-before h3 {
+  margin: 0 0 16px;
+  font-size: 21px;
+}
+.guide-before ol {
+  padding-left: 24px;
+  margin: 0;
+}
+.guide-before li {
+  padding-left: 4px;
+  margin-bottom: 14px;
+  line-height: 1.9;
+}
+.guide-before > p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 18px 0 0;
+  line-height: 1.9;
+}
+.manual-reference .install-help {
+  background: transparent;
+  color: var(--ink);
+  margin-top: 24px;
+}
+.manual-reference .install-help .section-intro {
+  color: var(--ink);
+}
+.manual-reference .install-help h2 {
+  font-size: 25px;
+}
+.manual-reference .install-help .section-description {
+  font-size: 15px;
+  color: var(--muted);
+}
+.manual-reference .help-list {
+  color: var(--ink);
+}
+.manual-reference .help-list details {
+  border-color: var(--line);
+}
+.manual-reference .help-list summary {
+  color: var(--ink);
+}
+.manual-reference .help-content {
+  color: var(--muted);
+}
+.manual-reference-cta {
+  display: inline-block;
+  padding: 16px 0;
+  color: var(--navy-700);
+  font-weight: 700;
 }
 .guide-faq {
-  padding-top: 90px;
+  padding: 16px 0;
 }
 .guide-faq h3 {
-  margin-bottom: 28px;
-  font-size: 28px;
-  line-height: 1.4;
-  letter-spacing: -0.04em;
+  font-size: 22px;
+  margin: 0 0 20px;
 }
 .guide-faq details {
-  border-bottom: 1px solid var(--line);
-}
-.guide-faq details:first-of-type {
   border-top: 1px solid var(--line);
 }
+.guide-faq details:last-of-type {
+  border-bottom: 1px solid var(--line);
+}
 .guide-faq summary {
-  padding: 22px 0;
+  padding: 20px 0;
   cursor: pointer;
-  font-weight: 750;
-  line-height: 1.6;
+  font-weight: 650;
 }
 .guide-faq details p {
-  max-width: 850px;
-  margin: 0;
-  padding: 0 0 24px;
   color: var(--muted);
-  line-height: 1.9;
+  line-height: 1.95;
+  padding: 0 0 20px;
+  margin: 0;
 }
 .guide-signout {
-  margin-top: 28px;
-  line-height: 1.9;
+  font-size: 14px;
   color: var(--muted);
-}
-.guide-signout strong {
-  color: var(--ink);
+  line-height: 1.9;
+  margin-top: 24px;
 }
 .guide-top {
-  display: inline-block;
-  padding: 12px 0;
   color: var(--navy-700);
-  font-weight: 750;
+  font-size: 14px;
 }
-@media (max-width: 1040px) {
-  .guide-step {
+.manual-release-notes {
+  border-top: 1px solid var(--line);
+  margin-top: 24px;
+  padding: 16px 0;
+}
+.manual-release-notes > summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+.manual-release-notes .section {
+  padding: 24px 0 0;
+}
+.manual-release-notes h2 {
+  font-size: 22px;
+}
+.feature-notes li {
+  margin: 16px 0;
+  font-size: 15px;
+  line-height: 1.9;
+}
+@media (min-width: 1600px) {
+  .manual-instructions {
+    gap: 36px;
+  }
+}
+@media (max-width: 1100px) {
+  .manual-overview {
+    gap: 28px;
+    grid-template-columns: minmax(0, 1fr) 270px;
+  }
+  .manual-workspace {
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+  }
+  .manual-instructions {
+    grid-template-columns: 1fr;
+  }
+  .manual-screen {
+    max-width: 800px;
+  }
+}
+@media (max-width: 760px) {
+  .download-guide-heading {
+    display: block;
+  }
+  .download-guide-heading > p {
+    margin-top: 16px;
+  }
+  .download-guide-heading > p br {
+    display: none;
+  }
+  .download-role-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .download-role-link p {
+    min-height: 0;
+  }
+  .download-role-link ul {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+  .download-guide-utilities {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .manual-header {
+    padding: 12px 20px;
+    gap: 16px;
+  }
+  .manual-header .brand {
+    font-size: 20px;
+  }
+  .manual-header-links {
+    gap: 16px;
+    font-size: 13px;
+  }
+  .manual-header-links a:last-child {
+    display: none;
+  }
+  .manual-container {
+    padding: 20px;
+  }
+  .manual-breadcrumb {
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
+  .manual-role-nav {
+    gap: 0;
+    margin-bottom: 24px;
+  }
+  .manual-role-nav a {
+    flex: 1;
+    justify-content: center;
+    display: grid;
+    gap: 2px;
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .manual-role-nav strong {
+    font-size: 16px;
+  }
+  .manual-role-nav span {
+    font-size: 11px;
+  }
+  .manual-overview {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .manual-context {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .manual-context section {
+    padding: 18px;
+    margin: 0;
+  }
+  .manual-caption {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  .manual-workspace {
     grid-template-columns: 1fr;
     gap: 20px;
   }
-  .guide-step-copy {
-    max-width: 760px;
+  .manual-sidebar {
+    position: static;
   }
-}
-@media (max-width: 600px) {
-  .user-guide {
-    padding-top: 0;
-  }
-  .guide-role-links {
-    grid-template-columns: 1fr;
-    gap: 0;
-    margin: 28px 0;
-  }
-  .guide-role-links a {
-    padding: 20px 0;
-    gap: 6px;
-    border-top: 0;
-  }
-  .guide-role-links a:first-child {
-    border-top: 2px solid var(--navy-900);
-  }
-  .guide-role-links strong {
-    font-size: 18px;
-  }
-  .guide-before {
-    padding: 24px 20px;
-  }
-  .guide-handoff {
-    flex-direction: column;
-    gap: 6px;
-  }
-  .guide-handoff > span[aria-hidden] {
+  .manual-task-nav {
     display: none;
   }
-  .role-guide {
-    padding-top: 70px;
+  .manual-sidebar-help {
+    display: none;
   }
-  .guide-step {
-    padding: 30px 0;
+  .manual-back {
+    padding-bottom: 0;
   }
-  .guide-step h4 {
-    font-size: 22px;
+  .manual-detail h1 {
+    font-size: 27px;
   }
-  .guide-check {
-    padding: 22px 20px;
+  .manual-role-overviews {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
-  .guide-faq {
-    padding-top: 65px;
+  .manual-tasks strong {
+    font-size: 17px;
+  }
+  .manual-tasks a {
+    grid-template-columns: 28px minmax(0, 1fr) 20px;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .manual-pagination {
+    gap: 20px;
+  }
+  .manual-pagination strong {
+    font-size: 14px;
+  }
+}
+@media (max-width: 420px) {
+  .download-role-link ul {
+    grid-template-columns: 1fr;
+  }
+  .manual-context {
+    grid-template-columns: 1fr;
+  }
+  .manual-header-links {
+    gap: 14px;
+  }
+  .manual-header .brand-mark {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .guide-role-links a,
-  .guide-figure img {
+  .download-role-link,
+  .manual-role-nav a,
+  .manual-tasks a {
     transition: none;
   }
 }
 @media print {
-  .site-header,
-  .download-hero,
-  .quick-start,
-  .install-help,
-  .download-resources,
-  .download-back,
-  footer,
-  .guide-role-links,
-  .guide-top {
+  .manual-header,
+  .manual-footer,
+  .manual-role-nav,
+  .manual-sidebar,
+  .manual-pagination,
+  .manual-breadcrumb,
+  .screen-dialog {
     display: none;
   }
-  .user-guide {
+  .manual-container {
+    max-width: none;
     padding: 0;
   }
-  .user-guide h2 {
-    font-size: 30px;
-  }
-  .role-guide {
-    padding-top: 32px;
-  }
-  .role-guide-heading h3 {
-    font-size: 26px;
-  }
-  .guide-step {
-    gap: 20px;
-    break-inside: avoid;
-  }
-  .guide-faq details > p {
+  .manual-workspace,
+  .manual-overview {
     display: block;
   }
-  .guide-figure figcaption a {
+  .manual-instructions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .manual-context {
+    margin-top: 24px;
+  }
+  .manual-tasks li,
+  .manual-done {
+    break-inside: avoid;
+  }
+  .manual-screen figcaption a {
     display: none;
   }
+  .manual-page {
+    background: white;
+  }
 }
-
-/* Current release and existing-user update steps. */
-.guide-entry-links { display:flex; flex-wrap:wrap; gap:8px 24px; }
-.latest-features { padding-top:0; }
-.latest-features h2 { font-size:clamp(28px,3.4vw,44px); letter-spacing:-.04em; }
-.feature-notes { padding-left:24px; margin:26px 0 0; max-width:1000px; }
-.feature-notes li { padding-left:6px; margin:16px 0; line-height:1.9; color:#43536a; }
-.feature-notes strong { color:var(--ink); }
-.update-guide .guide-before { margin-top:36px; }
-.guide-before ul { margin:0; padding-left:24px; }
-.update-steps { padding:0; margin:40px 0; list-style:none; counter-reset:update; }
-.update-steps > li { position:relative; counter-increment:update; border-top:1px solid var(--line); padding:30px 0 30px 64px; }
-.update-steps > li::before { content:counter(update,decimal-leading-zero); position:absolute; left:0; top:30px; color:var(--navy-700); font-size:22px; font-weight:750; }
-.update-steps h3 { margin:0 0 14px; font-size:23px; line-height:1.5; letter-spacing:-.035em; }
-.update-steps p { max-width:950px; color:#43536a; line-height:1.95; margin:12px 0 0; }
-.update-steps strong { color:var(--ink); }
-.update-steps a,.update-faq a { text-decoration:underline; text-underline-offset:4px; }
-.update-steps code { overflow-wrap:anywhere; font-size:.94em; }
-.update-faq { padding-top:48px; }
-@media(max-width:600px) { .update-steps > li { padding-left:44px; } .update-steps h3 { font-size:20px; } .guide-entry-links { gap:0 18px; } }
-@media print { .latest-features { display:none; } .update-guide { break-after:page; } .update-steps > li { break-inside:avoid; } }
+/* Keep the complete role checklist visible on a typical 1280 × 800 work PC. */
+@media (min-width: 761px) {
+  .manual-overview-page .manual-header {
+    min-height: 64px;
+  }
+  .manual-overview-page .manual-container {
+    padding-top: 18px;
+  }
+  .manual-overview-page .manual-breadcrumb {
+    margin-bottom: 18px;
+  }
+  .manual-overview-page .manual-page-title {
+    margin-bottom: 18px;
+  }
+  .manual-overview-page .manual-page-title > .eyebrow {
+    display: none;
+  }
+  .manual-overview-page .manual-page-title h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  .manual-overview-page .manual-role-nav {
+    margin-bottom: 22px;
+  }
+  .manual-overview-page .manual-role-nav a {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .manual-overview-page .manual-list-description {
+    margin-top: 8px;
+    margin-bottom: 14px;
+  }
+  .manual-overview-page .manual-tasks a {
+    min-height: 72px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+.manual-page :focus-visible {
+  outline: 3px solid var(--navy-700);
+  outline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .manual-overview-page .manual-page-title > .eyebrow {
+    display: none;
+  }
+  .manual-overview-page .manual-breadcrumb {
+    margin-bottom: 16px;
+  }
+  .manual-overview-page .manual-page-title {
+    margin-bottom: 18px;
+  }
+  .manual-overview-page .manual-page-title h1 {
+    margin-bottom: 8px;
+  }
+  .manual-overview-page .manual-role-nav {
+    margin-bottom: 18px;
+  }
+  .manual-overview-page .manual-list-description {
+    margin-top: 8px;
+    margin-bottom: 14px;
+  }
+  .manual-overview-page .manual-tasks a {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+}
+@media (max-width: 760px) {
+  .manual-overview-page .manual-container {
+    padding-top: 16px;
+  }
+  .manual-overview-page .manual-role-nav {
+    margin-bottom: 14px;
+  }
+  .manual-overview-page .manual-list-description {
+    margin-bottom: 10px;
+  }
+}
