@@ -499,6 +499,12 @@
   font-size: 13px;
   line-height: 1.85;
 }
+.manual-screens {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+  min-width: 0;
+}
 .manual-screen {
   margin: 0;
   min-width: 0;

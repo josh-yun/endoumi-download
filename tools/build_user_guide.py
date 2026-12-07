@@ -3,6 +3,7 @@
 import json
 import hashlib
 import re
+import struct
 from html import escape
 from pathlib import Path
 
@@ -55,7 +56,8 @@ def role_nav(current=None):
 
 
 def image(name, caption):
-    return f'''<figure class="manual-screen"><a href="../assets/guide/{name}.png" target="_blank" rel="noopener" data-enlarge aria-label="{escape(caption,quote=True)} — 크게 보기"><img src="../assets/guide/{name}.png" width="2160" height="1560" alt="{escape(caption,quote=True)}" decoding="async"></a><figcaption><span>{escape(caption)}</span><a href="../assets/guide/{name}.png" target="_blank" rel="noopener" data-enlarge>화면 크게 보기 ↗<span class="sr-only"> (확대 창 또는 새 탭)</span></a></figcaption></figure>'''
+    width, height = struct.unpack('>II', (SITE / 'assets/guide' / f'{name}.png').read_bytes()[16:24])
+    return f'''<figure class="manual-screen"><a href="../assets/guide/{name}.png" target="_blank" rel="noopener" data-enlarge aria-label="{escape(caption,quote=True)} — 크게 보기"><img src="../assets/guide/{name}.png" width="{width}" height="{height}" alt="{escape(caption,quote=True)}" decoding="async"></a><figcaption><span>{escape(caption)}</span><a href="../assets/guide/{name}.png" target="_blank" rel="noopener" data-enlarge>화면 크게 보기 ↗<span class="sr-only"> (확대 창 또는 새 탭)</span></a></figcaption></figure>'''
 
 
 def task_rows(role):
@@ -88,12 +90,16 @@ def detail(role, task, index):
         current=' aria-current="page"' if t['id']==task['id'] else ''
         sidebar+=f'<li><a href="{task_url(role,t)}"{current}><span>{i:02}</span><span>{escape(t["title"])}</span></a></li>'
     sidebar+='</ol></nav><a class="manual-sidebar-help" href="support.html">연결·녹음·저장 문제 해결 →</a></aside>'
-    body+='<div class="manual-workspace">'+sidebar+f'''<article class="manual-detail"><header class="manual-detail-heading"><p class="eyebrow dark">{role['name']} · {index+1:02} / {len(role['tasks']):02}</p><h1>{escape(task['title'])}</h1><p>{escape(task['hint'])}</p></header><div class="manual-instructions{' manual-instructions-text' if not task['image'] else ''}"><section aria-labelledby="instructions-title"><h2 id="instructions-title">이렇게 진행하세요</h2><ol class="manual-actions">'''
+    body+='<div class="manual-workspace">'+sidebar+f'''<article class="manual-detail"><header class="manual-detail-heading"><p class="eyebrow dark">{role['name']} · {index+1:02} / {len(role['tasks']):02}</p><h1>{escape(task['title'])}</h1><p>{escape(task['hint'])}</p></header><div class="manual-instructions{' manual-instructions-text' if not (task['image'] or task.get('images')) else ''}"><section aria-labelledby="instructions-title"><h2 id="instructions-title">이렇게 진행하세요</h2><ol class="manual-actions">'''
     body+=''.join(f'<li>{a}</li>' for a in task['actions'])+'</ol>'
     if task['note']:
         body+=f'<aside class="manual-note"><strong>함께 확인해 주세요</strong><p>{task["note"]}</p></aside>'
     body+='</section>'
-    if task['image']:
+    if task.get('images'):
+        body += '<div class="manual-screens" aria-label="복사 기능 화면 예시">'
+        body += ''.join(image(screen['name'], screen['caption']) for screen in task['images'])
+        body += '</div>'
+    elif task['image']:
         captions={'intake-edit':'사전 문진 수정 양식 · 가상 환자 예시','exam-start':'검사 시작 전 · 환자·문진·마이크 확인','exam-record':'검사 시작 후 · 녹음 시작과 검사 종료','review-console':'검사 종료 후 · 직접 입력·검토','review-report':'결과지 · 수기 입력 전 예시','reception-patient':'신규 환자 등록 · 환자 정보','reception-procedure':'신규 환자 등록 · 검사 선택','reception-intake':'신규 환자 등록 · 기본 상태 문진','reception-confirm':'신규 환자 등록 · 등록 확인'}
         body+=image(task['image'],captions.get(task['image'],task['title']))
     body+='</div>'+f'<aside class="manual-done"><strong>마치기 전 확인</strong><p>{task["done"]}</p></aside>'
