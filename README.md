@@ -46,3 +46,7 @@
 - 최신 기능: `guide/update.html#release-notes`, 문진 생략/접수자·검토자 문진 수정/풋스위치 자동 승인 및 직접 검토를 설명합니다. Windows·macOS 0.1.29의 녹음 상태창·서버 기본값·PC별 설정·웹 로그인 1시간 유지를 설명합니다.
 - PDF: `site/downloads/Endoumi-Brochure-KO-A4.pdf`, `Endoumi-Brochure-EN-A4.pdf`, `Endoumi-Windows-Update-Guide-KO.pdf`. 생성: `python3 tools/generate_guides.py`. NanumGothic Regular/Bold 글꼴 경로는 `ENDOUMI_GUIDE_FONT_DIR`로 지정할 수 있습니다. Python ReportLab이 필요합니다.
 - PDF를 수정한 뒤에는 PNG로 렌더링해 모든 페이지의 글자/잘림/페이지 수를 확인하고 링크를 검증합니다. 소개서 각 1쪽, 업데이트 안내 2쪽입니다.
+
+## 0.1.30 예약 안내
+
+접수자·검토자 안내에 예약 캘린더·검색 목록, 선택 날짜로 등록, 날짜·시간 변경, 환자 정보 수정·삭제를 추가했습니다. 검사자는 오늘 환자만 확인합니다. 신규 예약 캡처는 실제 클라이언트 위젯에 가상 환자만 넣어 생성했습니다. 한국어·영문 소개서와 Windows 업데이트 PDF도 0.1.30 기준으로 갱신합니다.

@@ -75,7 +75,7 @@ def overview(role):
 <aside class="manual-context"><section><p class="manual-context-label">시작 전 확인</p><h2>{'업데이트 전 준비' if is_update else '업무 환경'}</h2><p>{role['before']}</p><a href="start.html">설치·병원 연결 방법 →</a></section><section><p class="manual-context-label">{'완료 기준' if is_update else '업무를 마칠 때'}</p><h2>{'업데이트 후 확인' if is_update else '인계 기준'}</h2><p>{role['handoff']}</p></section><p class="manual-caption">이 페이지는 사용법 안내입니다. 실제 등록·저장·확정은 엔도우미에서 진행합니다.</p></aside></div>'''
     if is_update:
         # Release scope and update FAQ remain available without a second long step list.
-        body+='<details id="release-notes" class="manual-release-notes"><summary>Windows·macOS 0.1.29에서 달라진 점</summary>'+DATA['latest']+'</details>'
+        body+='<details id="release-notes" class="manual-release-notes"><summary>Windows·macOS 0.1.30에서 달라진 점</summary>'+DATA['latest']+'</details>'
     body+='</main>'+footer()
     (OUT/f'{role["id"]}.html').write_text(body)
 
