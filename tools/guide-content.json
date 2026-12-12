@@ -398,11 +398,11 @@
   "update": {
     "id": "update",
     "name": "Windows 업데이트",
-    "environment": "Windows 0.1.30",
+    "environment": "Windows 0.2.1",
     "title": "서버 PC부터 업데이트하고 업무 환경을 확인합니다.",
     "lead": "진행 중인 업무를 마친 뒤 서버 PC부터 진행하세요. 접수·검토 웹은 서버 업데이트 후 새로고침합니다.",
     "before": "병원 메인·서버 PC부터 업데이트하고 설치형 검사 PC도 같은 버전으로 설치합니다. 브라우저만 쓰는 접수·검토 PC는 서버 업데이트 후 웹을 새로고침해 다시 접속합니다. macOS 설치본은 별도로 확인합니다.",
-    "handoff": "현재 버전 0.1.30 확인 · 서버 실행 및 기존 환자 목록 확인 · 접수·검토 웹 재접속 · 검사자 PC의 풋스위치 승인 및 실제 사용 프로그램과의 입력 확인을 마치면 업무를 재개합니다. Windows 로그인 자동 실행은 환경 설정 → Windows 로그인 시 자동 실행 에서 확인할 수 있습니다.",
+    "handoff": "현재 버전 0.2.1 확인 · 서버 실행 및 기존 환자 목록 확인 · 접수·검토 웹 재접속 · 검사자 PC의 풋스위치 승인 및 실제 사용 프로그램과의 입력 확인을 마치면 업무를 재개합니다. Windows 로그인 자동 실행은 환경 설정 → Windows 로그인 시 자동 실행 에서 확인할 수 있습니다.",
     "tasks": [
       {
         "id": "1",
@@ -429,10 +429,10 @@
       {
         "id": "3",
         "title": "이 페이지에서 Windows 설치 파일을 받습니다",
-        "hint": "위의 Windows용 다운로드 를 누릅니다. 현재 안내 대상 파일은 Endoumi-0.1.30-Windows-x64.…",
+        "hint": "위의 Windows용 다운로드 를 누릅니다. 현재 안내 대상 파일은 Endoumi-0.2.1-Windows-x64.…",
         "image": "",
         "actions": [
-          "<a href=\"../download.html#windows-download\">위의 Windows용 다운로드</a>를 누릅니다. 현재 안내 대상 파일은 <code>Endoumi-0.1.30-Windows-x64.exe</code>입니다. 앱의 <strong>환경 설정 → 프로그램 업데이트 → 업데이트 확인 → 다운로드</strong>에서도 다운로드 페이지를 열 수 있습니다. 다운로드만으로 설치가 완료되지는 않습니다."
+          "<a href=\"../download.html#windows-download\">위의 Windows용 다운로드</a>를 누릅니다. 현재 안내 대상 파일은 <code>Endoumi-0.2.1-Windows-x64.exe</code>입니다. 앱의 <strong>환경 설정 → 프로그램 업데이트 → 업데이트 확인 → 다운로드</strong>에서도 다운로드 페이지를 열 수 있습니다. 다운로드만으로 설치가 완료되지는 않습니다."
         ],
         "done": "이 단계의 안내를 확인하고 다음 확인을 진행합니다.",
         "note": ""
@@ -464,10 +464,10 @@
       {
         "id": "6",
         "title": "엔도우미를 열어 버전과 기존 병원 데이터를 확인합니다",
-        "hint": "환경 설정 → 프로그램 업데이트 의 현재 버전이 0.1.30 인지 확인하고, 기존 병원 설정과 환자 목록을 확인합니다…",
+        "hint": "환경 설정 → 프로그램 업데이트 의 현재 버전이 0.2.1 인지 확인하고, 기존 병원 설정과 환자 목록을 확인합니다…",
         "image": "",
         "actions": [
-          "<strong>환경 설정 → 프로그램 업데이트</strong>의 현재 버전이 <strong>0.1.30</strong>인지 확인하고, 기존 병원 설정과 환자 목록을 확인합니다. 서버 상태가 실행 중인지 확인하고, 멈춰 있으면 <strong>서버 시작</strong>을 선택합니다. 병원 계정 로그인이 풀렸다면 기존 계정으로 로그인합니다. 새 병원으로 다시 설정하지 않습니다."
+          "<strong>환경 설정 → 프로그램 업데이트</strong>의 현재 버전이 <strong>0.2.1</strong>인지 확인하고, 기존 병원 설정과 환자 목록을 확인합니다. 서버 상태가 실행 중인지 확인하고, 멈춰 있으면 <strong>서버 시작</strong>을 선택합니다. 병원 계정 로그인이 풀렸다면 기존 계정으로 로그인합니다. 새 병원으로 다시 설정하지 않습니다."
         ],
         "done": "이 단계의 안내를 확인하고 다음 확인을 진행합니다.",
         "note": ""
@@ -479,7 +479,7 @@
         "image": "",
         "actions": [
           "서버 PC 업데이트가 끝난 뒤 브라우저에서 <strong>Ctrl + F5</strong>로 새로고침합니다. 담당자 이름과 메인 PC에 표시된 <strong>4자리 연결 코드</strong>를 입력하고 접수자 또는 검토자로 다시 접속합니다. 새 화면이 보이지 않으면 탭을 닫고 메인 PC의 <strong>서버 상태 → 메인 PC IP · 웹 접속 → 웹 주소 복사</strong>에서 주소를 다시 받아 여세요.",
-          "0.1.30에서 한 번 로그인하면 마지막 사용 후 1시간 동안 새로고침해도 로그인이 유지됩니다. 1시간 동안 사용하지 않거나 로그아웃한 경우에 다시 로그인합니다. 공용 PC에서는 업무 후 로그아웃합니다."
+          "0.2.1에서 한 번 로그인하면 마지막 사용 후 1시간 동안 새로고침해도 로그인이 유지됩니다. 1시간 동안 사용하지 않거나 로그아웃한 경우에 다시 로그인합니다. 공용 PC에서는 업무 후 로그아웃합니다."
         ],
         "done": "이 단계의 안내를 확인하고 다음 확인을 진행합니다.",
         "note": ""
@@ -504,5 +504,5 @@
   "install_help": "<section class=\"install-help\">\n<div class=\"section install-help-inner\">\n<div class=\"section-intro light reveal\">\n<p class=\"eyebrow\">설치 중 안내가 필요할 때</p>\n<h2>운영체제별 안내</h2>\n<p class=\"section-description\">\n              코드 서명 전 배포본에서는 운영체제의 보안 안내가 표시될 수\n              있습니다.\n            </p>\n</div>\n<div class=\"help-list reveal\">\n<details>\n<summary>\n<span>macOS</span><strong>앱을 열 수 없다는 안내가 표시될 때</strong>\n</summary>\n<div class=\"help-content\">\n<ol>\n<li>\n                    DMG에서 <strong>Endoumi</strong>를\n                    <strong>응용 프로그램</strong> 폴더로 옮긴 뒤 DMG 창을\n                    닫습니다.\n                  </li>\n<li>\n<strong>Finder → 응용 프로그램 → Endoumi</strong>를 열고,\n                    경고가 표시되면 <strong>완료</strong>를 누릅니다.\n                  </li>\n<li>\n<strong>시스템 설정 → 개인정보 보호 및 보안</strong>의 보안\n                    영역에서 <strong>그래도 열기</strong>를 선택합니다.\n                  </li>\n<li>\n                    확인 창에서 앱 이름을 확인한 뒤 <strong>열기</strong>를\n                    누릅니다.\n                  </li>\n</ol>\n<p>\n                  설정에 엔도우미가 보이지 않으면 응용 프로그램 폴더에서 앱을\n                  다시 열어 경고를 띄운 직후 확인하세요.\n                  <a href=\"https://support.apple.com/ko-kr/102445\" rel=\"noreferrer\" target=\"_blank\">Apple 공식 안내</a>\n</p>\n</div>\n</details>\n<details>\n<summary>\n<span>Windows</span><strong>“Windows의 PC 보호”가 표시될 때</strong>\n</summary>\n<div class=\"help-content\">\n<ol>\n<li>경고 창에서 <strong>추가 정보</strong>를 선택합니다.</li>\n<li>\n                    파일 이름이 엔도우미 설치 파일인지 확인한 뒤\n                    <strong>실행</strong>을 누릅니다.\n                  </li>\n<li>\n                    실행 버튼이 없다면 병원 보안 정책에서 차단한 상태일 수\n                    있으므로 전산 담당자에게 설치 허용을 요청합니다.\n                  </li>\n</ol>\n<p>\n                  설치를 위해 Windows 보안 기능 전체를 끄지는 마세요.\n                  <a href=\"https://learn.microsoft.com/ko-kr/windows/apps/package-and-deploy/smartscreen-reputation\" rel=\"noreferrer\" target=\"_blank\">Microsoft 공식 안내</a>\n</p>\n</div>\n</details>\n</div>\n</div>\n</section>",
   "faq": "<div aria-labelledby=\"guide-faq-title\" class=\"guide-faq\">\n<h3 id=\"guide-faq-title\">사용 중 막히면 먼저 확인해 보세요.</h3>\n<details>\n<summary>웹 주소가 열리지 않아요.</summary>\n<p>\n              메인 PC가 켜져 있고 서버가 실행 중인지, 같은 병원 네트워크에\n              연결되어 있는지 확인합니다. 메인 프로그램의 서버 상태에서 웹\n              주소를 다시 복사해 주세요. /web/ 화면이 없으면 메인 프로그램의\n              업데이트 여부를 담당자에게 확인합니다.\n            </p>\n</details>\n<details>\n<summary>연결이 풀렸거나 환자 목록이 갱신되지 않아요.</summary>\n<p>\n              0.1.29부터 웹은 마지막 사용 후 1시간 동안 새로고침해도 로그인이 유지됩니다. 1시간 미사용 또는 로그아웃 후에는 다시 연결해야 합니다. 쿠키가 차단된 브라우저는 로그인 유지가 제한될 수 있습니다.\n              담당자 이름, 현재 연결 코드와 역할로 재접속해 주세요. 서버를\n              사용하는 업무 화면은 약 3초마다 변경을 확인합니다. 연결 오류가\n              보이면 미저장 입력 내용을 확인한 뒤 네트워크와 서버 상태를\n              점검합니다.\n            </p>\n</details>\n<details>\n<summary>검사 시작이나 녹음이 되지 않아요.</summary>\n<p>\n              설치형 프로그램의 검사자 역할인지 확인합니다. 마이크 연결과\n              운영체제 마이크 권한을 점검해 주세요. 풋스위치가 동작하지 않으면\n              장치 연결·권한을 확인하고 화면의 녹음 버튼을 사용합니다. 검사 시작\n              후 녹음 시작을 별도로 눌러야 합니다.\n            </p>\n</details>\n<details>\n<summary>AI 초안이 없거나 결과지 저장에 실패했어요.</summary>\n<p>\n              분석 준비 중이거나 실패했다면 직접 입력·검토로 계속 진행할 수 있습니다. 오류가 이어지면 메인 PC\n              담당자에게 AI 설정과 연결 확인을 요청합니다. 직접 입력·검토로 수기\n              작성할 수 있습니다. 저장 실패 시 성공 안내가 나올 때까지 저장·확정\n              여부를 확인하고, 목록의 완료 상태도 확인해 주세요.\n            </p>\n</details>\n<details><summary>서버 설정을 바꿨는데 내 PC에는 적용되지 않아요.</summary><p>녹음 상태창 형태·크기, 결과지 복사 범위, 결론 복사 양식은 서버 PC의 공통 기본값을 사용합니다. PC에서 따로 바꾼 항목은 유지되므로 환경 설정에서 <strong>서버 기본값 사용</strong>으로 개별 설정을 해제하세요. 역할·담당자·장치·연결 정보는 공유하지 않습니다. 서버와 설치형 PC 모두 0.1.29로 업데이트해야 합니다.</p></details><p class=\"guide-signout\">\n<strong>공용 PC에서 업무를 마쳤다면</strong> 웹 화면 오른쪽 위의\n            <strong>로그아웃</strong>을 눌러 접속을 종료해 주세요.\n          </p>\n<a class=\"guide-top\" href=\"#user-guide\">역할 선택으로 돌아가기 <span aria-hidden=\"true\">↑</span></a>\n</div>",
   "update_faq": "<div class=\"guide-faq update-faq\">\n<h3>업데이트 후 문제가 있다면</h3>\n<details><summary>새 문진 버튼이 없거나 저장할 때 오류가 납니다.</summary><p>서버 PC와 설치형 PC가 0.1.29인지 확인한 다음 웹을 Ctrl + F5로 새로고침합니다. 접수자 또는 검토자 역할로 접속했는지도 확인하세요. 다른 사람이 먼저 문진을 바꿨다는 안내라면 입력 내용을 확인한 뒤 창을 닫고 다시 열어 최신 문진을 확인합니다. 오류가 계속되면 저장에 성공한 것으로 간주하지 말고 오류 리포트를 보내 주세요.</p></details>\n<details><summary>병원 코드와 4자리 연결 코드는 같은 건가요?</summary><p>다릅니다. <a href=\"connect/\">병원 접속 페이지</a>의 병원 코드는 병원 로그인 이메일에서 @ 앞부분입니다. 병원 웹 화면에 접속할 때 쓰는 연결 코드는 메인 PC에 표시된 4자리 숫자입니다. 서버의 병원 계정 로그인에는 기존 이메일과 비밀번호를 사용합니다. 연결 코드를 바꾸려면 메인 프로그램에서 변경하고 직원에게 새 코드를 알려 주세요.</p></details>\n<details><summary>업데이트 후 웹 주소가 열리지 않습니다.</summary><p>서버 실행 여부와 같은 병원 네트워크 연결을 먼저 확인합니다. 내부 IP가 바뀌었다면 메인 PC의 현재 웹 주소를 다시 복사해 접속하세요. 로그인된 서버는 최신 주소를 자동 등록하지만 인터넷 장애 때에는 등록 갱신이 지연될 수 있습니다. 주소 안내 페이지 조회에는 인터넷이 필요하며, 병원 내부 주소로 직접 접속하는 방식도 사용할 수 있습니다.</p></details>\n<details><summary>설치가 막히거나 입력 문제가 계속됩니다.</summary><p>앱의 <strong>환경 설정 → 오류 리포트 보내기</strong>를 사용하고 표시된 <strong>접수번호</strong>를 기록합니다. 발생 시각, 업데이트 전후 버전, 함께 실행한 프로그램 이름, 권한 승인 여부를 함께 전달해 주세요. 설치 자체가 보안 정책에 막혔다면 전산 담당자에게 설치 파일명과 오류 화면을 전달합니다. 이전 버전 적용이나 복구는 백업과 오류 원인을 확인한 후 담당자와 진행하며, 데이터 폴더를 임의로 삭제하지 않습니다.</p></details>\n</div>",
-  "latest": "<section aria-labelledby=\"latest-title\" class=\"latest-features section\" id=\"latest-features\">\n<p class=\"eyebrow dark\">Windows · macOS 0.1.30 · 2026.12.10 안내</p>\n<h2 id=\"latest-title\">이번 버전에서 달라진 점</h2><ul class=\"feature-notes\">\n<li><strong>날짜·시간을 지정해 접수:</strong> 접수 날짜는 오늘이 기본이며 오늘 또는 미래 날짜를 선택합니다. 예약 시간은 선택 입력이고 과거 날짜는 선택할 수 없습니다.</li>\n<li><strong>예약 캘린더와 검색 목록:</strong> 기본 캘린더에서 예약이 있는 날짜 아래 점을 확인하고 날짜를 누르면 시간순 환자 목록이 나옵니다. 리스트에서는 이름·환자번호 검색과 바로 등록을 지원합니다.</li>\n<li><strong>선택 날짜로 바로 등록:</strong> 캘린더에서 날짜를 선택하고 이 날짜에 환자 등록을 누르면 선택한 날짜가 접수 날짜로 입력됩니다.</li>\n<li><strong>예약·환자 관리:</strong> 검사 시작 전 접수의 날짜·시간을 바꾸고 환자 정보를 수정하거나 환자를 삭제할 수 있습니다. 환자 삭제는 해당 환자의 모든 접수에 적용됩니다.</li>\n<li><strong>검사자는 오늘 환자만:</strong> 미래 예약은 오늘의 검사에 섞이지 않으며 해당 날짜가 되었을 때 검사자에게 표시됩니다.</li>\n<li><strong>작은 화면 개선:</strong> 화면 크기에 맞춰 스크롤하고, 작은 캘린더에서 날짜 선택 후 환자 목록을 바로 확인합니다. 날짜 선택 시 깜빡이는 효과를 제거했습니다.</li>\n</ul><p>기존 녹음 상태창, 서버 기본값·PC별 설정, 웹 로그인 1시간 유지 기능도 포함합니다. 서버 PC와 설치형 PC를 업데이트하고 접수·검토 웹을 새로고침하세요.</p></section>"
+  "latest": "<section aria-labelledby=\"latest-title\" class=\"latest-features section\" id=\"latest-features\">\n<p class=\"eyebrow dark\">Windows · macOS 0.2.1 · 2026.12.12 안내</p>\n<h2 id=\"latest-title\">이번 버전에서 달라진 점</h2><ul class=\"feature-notes\">\n<li><strong>검사 시각 자동 입력</strong> 위·대장 검사별로 첫 녹음 시작과 마지막 녹음 종료 시각을 초 단위로 표시합니다. 실제 검사 시각과 다르면 확정 전에 수정하세요.</li>\n<li><strong>위내시경 판독문</strong> 위 점막의 발적은 표재성위염, 위축성 변화는 위축성위염, 결절성 변화는 장상피화생으로 표시합니다. 원문과 대조해 확인하세요.</li>\n<li><strong>헬리코박터균 검사</strong> 시행만 확인된 경우 “헬리코박터균 검사 (PCR OR CLO 검사 시행)”으로 표시합니다. 구체적인 검사법을 확인하세요.</li>\n<li><strong>AI 분석 경고</strong> 검토 화면에서 경고를 확인하세요. 경고가 있으면 진단이 비어 있어도 정상 결론과 기본 추적 권고를 자동으로 입력하지 않습니다.</li>\n<li><strong>영문 출력</strong> 환자 성명은 외부 번역에서 제외하고 저장된 영문명이나 등록된 이름을 표시합니다. 녹음 속 이름은 가리지 않습니다.</li>\n</ul><p>서버 PC와 설치형 업무 PC를 함께 업데이트하고 접수·검토 웹을 새로고침하세요. 테스트 배포본입니다. 음성 분석 시 녹음 원본이 외부 AI 서비스로 전송되므로 가상 데이터로 확인하세요.</p></section>"
 }
